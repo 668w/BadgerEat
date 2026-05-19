@@ -1,19 +1,10 @@
 import { useState } from "react"
 
-type Restaurant = {
-  name: string
-  cuisine: string
-  price_level: number
-  rating: number
-  distance_miles: number
-  score: number
-}
-
 export default function App() {
-  const [results, setResults] = useState<Restaurant[]>([])
+  const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
 
-  async function handleSearch(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSearch(e) {
     e.preventDefault()
     const form = e.currentTarget
     setLoading(true)
@@ -34,7 +25,7 @@ export default function App() {
   }
 
   return (
-    <div style={{ maxWidth: 600, margin: "40px auto", padding: "0 20px" }}>
+    <div>
       <h1>BadgerEat</h1>
       <form onSubmit={handleSearch}>
         <input name="cuisine" placeholder="Cuisine (e.g. Japanese)" />
