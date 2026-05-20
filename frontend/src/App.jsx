@@ -1,48 +1,96 @@
-import { useState } from "react"
+import { useState } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useLocation,
+} from "react-router-dom";
+import About from "./pages/About.jsx";
+import Search from "./pages/Search.jsx";
+import { AnimatePresence, motion } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 
-export default function App() {
-  const [results, setResults] = useState([])
-  const [loading, setLoading] = useState(false)
+import "./App.css";
 
-  async function handleSearch(e) {
-    e.preventDefault()
-    const form = e.currentTarget
-    setLoading(true)
-
-    const res = await fetch("/api/recommend", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        cuisine: form.cuisine.value,
-        budget: Number(form.budget.value),
-        max_distance: Number(form.distance.value),
-        takeout: form.takeout.checked,
-      }),
-    })
-
-    setResults(await res.json())
-    setLoading(false)
-  }
+function AnimatedRoutes() {
+  const location = useLocation();
 
   return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/about" element={<About />} />
+        <Route path="/" element={<Search />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
     <div>
-      <h1>BadgerEat</h1>
-      <form onSubmit={handleSearch}>
-        <input name="cuisine" placeholder="Cuisine (e.g. Japanese)" />
-        <input name="budget" type="number" min={1} max={4} placeholder="Budget 1-4" />
-        <input name="distance" type="number" step="0.1" placeholder="Max miles" />
-        <label><input name="takeout" type="checkbox" /> Takeout only</label>
-        <button type="submit">Find restaurants</button>
-      </form>
+      <Analytics />
+      <div style={{ height: "100vh", overflow: "hidden" }}>
+        <BrowserRouter>
+          {/* Main div holding all content */}
+          <div className={"flex-side"} style={{ height: "100%", gap: "0px" }}>
+            {/* Left side of the screen, where the header goes */}
+            <div
+              id={"header"}
+              className={"flex-down"}
+              style={{
+                flex: 1,
+                textAlign: "left",
+                padding: "2rem",
+                backgroundColor: "",
+                border: "5px solid",
+                borderRadius: "20px",
+                height: "100%",
+              }}
+            >
+              <p>hullo</p>
+            </div>
+            {/* Right side of screen, where most of the content goes */}
+            <div
+              id="content"
+              style={{
+                flex: 3,
+                overflowY: "scroll",
+                height: "100vh",
+              }}
+            >
+              {/* Navbar */}
+              <div
+                className={"flex-side"}
+                id={"navbar"}
+                style={{
+                  paddingBottom: "20px",
+                  paddingTop: "1.5rem",
+                  paddingLeft: "2rem",
+                }}
+              >
+                <Link to="/">Search</Link>
+                <Link to="/about">About</Link>
+              </div>
 
-      {loading && <p>Finding recommendations...</p>}
-
-      {results.map((r) => (
-        <div key={r.name} style={{ border: "1px solid #ccc", padding: 12, margin: "8px 0" }}>
-          <strong>{r.name}</strong> — {r.cuisine}<br />
-          {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐ {r.rating}
-        </div>
-      ))}
+              {/* Displays designated pages */}
+              <div
+                style={{
+                  border: "5px dotted",
+                  borderRadius: "1rem",
+                  paddingLeft: "2rem",
+                  paddingBottom: "2rem",
+                  paddingRight: "2rem",
+                  minHeight: "90.5%",
+                  overflow: "hidden",
+                }}
+              >
+                <AnimatedRoutes />
+              </div>
+            </div>
+          </div>
+        </BrowserRouter>
+      </div>
     </div>
-  )
+  );
 }
