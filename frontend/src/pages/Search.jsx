@@ -19,6 +19,14 @@ export default function Search() {
           budget: Number(form.budget.value),
           max_distance: Number(form.distance.value),
           takeout: form.takeout.checked,
+          weights: {
+            cuisine: Number(form.weight_cuisine.value),
+            distance: Number(form.weight_distance.value),
+            budget: Number(form.weight_budget.value),
+            speed: Number(form.weight_speed.value),
+            rating: Number(form.weight_rating.value),
+            takeout: Number(form.weight_takeout.value),
+          },
         }),
       });
       const data = await res.json();
@@ -53,6 +61,74 @@ export default function Search() {
           step="0.1"
           placeholder="Max miles"
         />
+        <div style={{ display: "grid", gap: 8, margin: "12px 0" }}>
+          <label>
+            Cuisine weight
+            <input
+              name="weight_cuisine"
+              type="number"
+              min={0}
+              max={1}
+              step={0.01}
+              defaultValue={0.3}
+            />
+          </label>
+          <label>
+            Distance weight
+            <input
+              name="weight_distance"
+              type="number"
+              min={0}
+              max={1}
+              step={0.01}
+              defaultValue={0.2}
+            />
+          </label>
+          <label>
+            Budget weight
+            <input
+              name="weight_budget"
+              type="number"
+              min={0}
+              max={1}
+              step={0.01}
+              defaultValue={0.15}
+            />
+          </label>
+          <label>
+            Speed weight
+            <input
+              name="weight_speed"
+              type="number"
+              min={0}
+              max={1}
+              step={0.01}
+              defaultValue={0.15}
+            />
+          </label>
+          <label>
+            Rating weight
+            <input
+              name="weight_rating"
+              type="number"
+              min={0}
+              max={1}
+              step={0.01}
+              defaultValue={0.15}
+            />
+          </label>
+          <label>
+            Takeout weight
+            <input
+              name="weight_takeout"
+              type="number"
+              min={0}
+              max={1}
+              step={0.01}
+              defaultValue={0.05}
+            />
+          </label>
+        </div>
         <label>
           <input name="takeout" type="checkbox" /> Takeout only
         </label>
