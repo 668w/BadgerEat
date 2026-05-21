@@ -1,14 +1,17 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import Input from "../components/Input.jsx";
 
 export default function Search() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   async function handleSearch(e) {
     e.preventDefault();
     const form = e.currentTarget;
     setLoading(true);
+    setError(null);
 
     try {
       const res = await fetch("/api/recommend", {
@@ -17,14 +20,18 @@ export default function Search() {
         body: JSON.stringify({
           cuisine: form.cuisine.value,
           budget: Number(form.budget.value),
+          speed: Number(form.speed.value),
+          rating: Number(form.rating.value),
           max_distance: Number(form.distance.value),
           takeout: form.takeout.checked,
         }),
       });
       const data = await res.json();
+      console.log(data);
       setResults(data);
     } catch (err) {
-      console.error("Request failed:", err);
+      setError("Couldn't reach the server. Please try again later.");
+      setResults([]);
     } finally {
       setLoading(false);
     }
@@ -38,20 +45,25 @@ export default function Search() {
       transition={{ duration: 0.3 }}
     >
       <h1>BadgerEat</h1>
-      <form onSubmit={handleSearch}>
-        <input name="cuisine" placeholder="Cuisine (e.g. Japanese)" />
-        <input
-          name="budget"
-          type="number"
-          min={1}
-          max={4}
-          placeholder="Budget 1-4"
-        />
-        <input
+      <form onSubmit={handleSearch} className="flex flex-col gap-3">
+        <Input name="cuisine" placeholder="Cuisine (e.g. Japanese)" />
+        <Input name="budget" type="number" placeholder="Budget 1-4" />
+        <Input
           name="distance"
           type="number"
+          placeholder="Max distance (miles)"
+        />
+        <Input
+          name="speed"
+          type="number"
+          placeholder="Speed"
           step="0.1"
-          placeholder="Max miles"
+        />
+        <Input
+          name="rating"
+          type="number"
+          placeholder="Rating (out of 5)"
+          step="0.1"
         />
         <label>
           <input name="takeout" type="checkbox" /> Takeout only
@@ -60,6 +72,8 @@ export default function Search() {
       </form>
 
       {loading && <p>Finding recommendations...</p>}
+
+      {error && <p className="text-red-500 mt-4">{error}</p>}
 
       {results.map((r) => (
         <div
