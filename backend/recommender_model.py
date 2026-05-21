@@ -89,12 +89,36 @@ def rating_score(rating, review_count):
     return 0.8 * normalized_rating + 0.2 * review_bonus
 
 
-def recommend_restaurants(user_preferences, top_n=5):
+def normalize_weights(weights):
+    default_weights = {
+        "cuisine": 0.30,
+        "distance": 0.20,
+        "budget": 0.15,
+        "speed": 0.15,
+        "rating": 0.15,
+        "takeout": 0.05,
+    }
+
+    if not weights:
+        return default_weights
+
+    total = sum(float(weights.get(key, default)) for key, default in default_weights.items())
+    if total <= 0:
+        return default_weights
+
+    return {
+        key: float(weights.get(key, default)) / total
+        for key, default in default_weights.items()
+    }
+
+
+def recommend_restaurants(user_preferences, top_n=5, weights=None):
     df = pd.read_csv("data/restaurants.csv")
 
     # Hard filter: remove closed restaurants
     df = df[df["is_open"] == 1].copy()
 
+    score_weights = normalize_weights(weights or user_preferences.get("weights", {}))
     scores = []
 
     for _, row in df.iterrows():
@@ -105,14 +129,13 @@ def recommend_restaurants(user_preferences, top_n=5):
         f_rating = rating_score(row["rating"], row["review_count"])
         f_takeout = row["takeout"] if user_preferences["takeout"] else 1.0
 
-        # Default student-focused weights
         score = (
-            0.30 * f_cuisine +
-            0.20 * f_distance +
-            0.15 * f_budget +
-            0.15 * f_speed +
-            0.15 * f_rating +
-            0.05 * f_takeout
+            score_weights["cuisine"] * f_cuisine +
+            score_weights["distance"] * f_distance +
+            score_weights["budget"] * f_budget +
+            score_weights["speed"] * f_speed +
+            score_weights["rating"] * f_rating +
+            score_weights["takeout"] * f_takeout
         )
 
         scores.append(score)
