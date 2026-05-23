@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 
 import "./App.css";
+import buckylogo from "./assets/buckylogo.png";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -33,60 +34,50 @@ export default function App() {
       <div style={{ height: "100vh", overflow: "hidden" }}>
         <BrowserRouter>
           {/* Main div holding all content */}
-          <div className={"flex-side"} style={{ height: "100%", gap: "0px" }}>
-            {/* Left side of the screen, where the header goes */}
+          <div
+            id="content"
+            style={{
+              flex: 3,
+              overflowY: "scroll",
+              height: "100vh",
+            }}
+          >
+            {/* Navbar */}
             <div
-              id={"header"}
-              className={"flex-down"}
+              id="navbar"
               style={{
-                flex: 1,
-                textAlign: "left",
-                padding: "2rem",
-                backgroundColor: "",
-                border: "5px solid",
-                borderRadius: "20px",
-                height: "100%",
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "1.5rem 4rem",
+                border: "none red",
+                borderBottomStyle: 'solid',
               }}
             >
-              <p>hullo</p>
-            </div>
-            {/* Right side of screen, where most of the content goes */}
-            <div
-              id="content"
-              style={{
-                flex: 3,
-                overflowY: "scroll",
-                height: "100vh",
-              }}
-            >
-              {/* Navbar */}
-              <div
-                className={"flex-side"}
-                id={"navbar"}
-                style={{
-                  paddingBottom: "20px",
-                  paddingTop: "1.5rem",
-                  paddingLeft: "2rem",
-                }}
-              >
+              <div style={{ display: "flex", gap: "15px" }}>
+                <h1 style={{ margin: 0 }}>Badger<span style={{color: 'red'}}>Eat</span></h1>
+                <img src={buckylogo} className="h-10 w-auto" />
+              </div>
+
+              <div style={{ display: "flex", gap: "20px" }}>
                 <Link to="/">Search</Link>
                 <Link to="/about">About</Link>
               </div>
+            </div>
 
-              {/* Displays designated pages */}
-              <div
-                style={{
-                  border: "5px dotted",
-                  borderRadius: "1rem",
-                  paddingLeft: "2rem",
-                  paddingBottom: "2rem",
-                  paddingRight: "2rem",
-                  minHeight: "90.5%",
-                  overflow: "hidden",
-                }}
-              >
-                <AnimatedRoutes />
-              </div>
+            {/* Displays designated pages */}
+            <div
+              style={{
+                paddingTop: '1rem',
+                paddingLeft: "2rem",
+                paddingBottom: "2rem",
+                paddingRight: "2rem",
+                minHeight: "85%",
+                overflow: "hidden",
+              }}
+            >
+              <AnimatedRoutes />
             </div>
           </div>
         </BrowserRouter>

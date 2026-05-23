@@ -6,6 +6,16 @@ export default function Search() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [emptyText, setEmpty] = useState("Your recommendations will go here!");
+
+  const [weights, setWeights] = useState({
+    weight_cuisine: 0.3,
+    weight_budget: 0.15,
+    weight_distance: 0.2,
+    weight_speed: 0.15,
+    weight_rating: 0.15,
+    weight_takeout: 0.05,
+  });
 
   async function handleSearch(e) {
     e.preventDefault();
@@ -41,9 +51,48 @@ export default function Search() {
       setError("Couldn't reach the server. Please try again later.");
       setResults([]);
     } finally {
+      setEmpty("");
       setLoading(false);
     }
   }
+
+  const fields = [
+    {
+      name: "cuisine",
+      placeholder: "Cuisine (e.g. Japanese)",
+      weight: "weight_cuisine",
+      defaultWeight: 0.3,
+    },
+    {
+      name: "budget",
+      placeholder: "Budget (1-4)",
+      type: "number",
+      weight: "weight_budget",
+      defaultWeight: 0.15,
+    },
+    {
+      name: "distance",
+      placeholder: "Max distance (miles)",
+      type: "number",
+      weight: "weight_distance",
+      defaultWeight: 0.2,
+    },
+    {
+      name: "speed",
+      placeholder: "Speed",
+      type: "number",
+      weight: "weight_speed",
+      defaultWeight: 0.15,
+    },
+    {
+      name: "rating",
+      placeholder: "Rating (out of 5)",
+      type: "number",
+      step: "0.1",
+      weight: "weight_rating",
+      defaultWeight: 0.15,
+    },
+  ];
 
   return (
     <motion.div
@@ -51,116 +100,113 @@ export default function Search() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.3 }}
+      style={{ display: "flex", gap: "20px", minHeight: "100%" }}
     >
-      <h1>BadgerEat</h1>
-      <form onSubmit={handleSearch} className="flex flex-col gap-3">
-        <Input name="cuisine" placeholder="Cuisine (e.g. Japanese)" />
-        <Input name="budget" type="number" placeholder="Budget 1-4" />
-        <Input
-          name="distance"
-          type="number"
-          placeholder="Max distance (miles)"
-        />
-        <Input
-          name="speed"
-          type="number"
-          placeholder="Speed"
-          step="0.1"
-        />
-        <Input
-          name="rating"
-          type="number"
-          placeholder="Rating (out of 5)"
-          step="0.1"
-        />
-        <div style={{ display: "grid", gap: 8, margin: "12px 0" }}>
-          <label>
-            Cuisine weight
-            <input
-              name="weight_cuisine"
-              type="number"
-              min={0}
-              max={1}
-              step={0.01}
-              defaultValue={0.3}
-            />
+      <form onSubmit={handleSearch} style={{ flex: 1.5 }}>
+        <fieldset
+          className="flex flex-col gap-4 border rounded-lg p-6 w-full max-w"
+          style={{ padding: "1rem" }}
+        >
+          <legend>&ensp;&ensp;Preferences:&ensp;&ensp;</legend>
+          {fields.map(
+            ({
+              name,
+              placeholder,
+              type = "text",
+              step,
+              weight,
+              defaultWeight,
+            }) => (
+              <div key={name} className="flex items-center gap-3">
+                <Input
+                  name={name}
+                  placeholder={placeholder}
+                  type={type}
+                  step={step}
+                  className="flex-2 border rounded-lg"
+                />
+                <label className="flex items-center gap-2 text-sm text-gray-500 whitespace-nowrap">
+                  Weight
+                  <input
+                    name={weight}
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    value={weights[weight]}
+                    onChange={(e) =>
+                      setWeights({
+                        ...weights,
+                        [weight]: Number(e.target.value),
+                      })
+                    }
+                    className="w-24 accent-purple-500"
+                  />
+                  <span className="w-8 text-right">{weights[weight]}</span>
+                </label>
+              </div>
+            ),
+          )}
+
+          <label className="flex items-center gap-2 text-sm text-gray-600">
+            <div className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-sm text-gray-600">
+                <input
+                  name="takeout"
+                  type="checkbox"
+                  className="w-4 h-4 accent-purple-500"
+                />
+                Takeout only
+              </label>
+              <label className="flex items-center gap-2 text-sm text-gray-500 whitespace-nowrap">
+                Weight
+                <input
+                  name="weight_takeout"
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={weights.weight_takeout}
+                  onChange={(e) =>
+                    setWeights({
+                      ...weights,
+                      weight_takeout: Number(e.target.value),
+                    })
+                  }
+                  className="w-24 accent-purple-500"
+                />
+                <span className="w-8 text-right">{weights.weight_takeout}</span>
+              </label>
+            </div>
           </label>
-          <label>
-            Distance weight
-            <input
-              name="weight_distance"
-              type="number"
-              min={0}
-              max={1}
-              step={0.01}
-              defaultValue={0.2}
-            />
-          </label>
-          <label>
-            Budget weight
-            <input
-              name="weight_budget"
-              type="number"
-              min={0}
-              max={1}
-              step={0.01}
-              defaultValue={0.15}
-            />
-          </label>
-          <label>
-            Speed weight
-            <input
-              name="weight_speed"
-              type="number"
-              min={0}
-              max={1}
-              step={0.01}
-              defaultValue={0.15}
-            />
-          </label>
-          <label>
-            Rating weight
-            <input
-              name="weight_rating"
-              type="number"
-              min={0}
-              max={1}
-              step={0.01}
-              defaultValue={0.15}
-            />
-          </label>
-          <label>
-            Takeout weight
-            <input
-              name="weight_takeout"
-              type="number"
-              min={0}
-              max={1}
-              step={0.01}
-              defaultValue={0.05}
-            />
-          </label>
-        </div>
-        <label>
-          <input name="takeout" type="checkbox" /> Takeout only
-        </label>
-        <button type="submit">Find restaurants</button>
+        </fieldset>
+        <div style={{ height: "30px" }}></div>
+        <button
+          type="submit"
+          className="bg-blue-500 hover:bg-blue-600 text-white font-medium p-4 rounded-lg transition-colors"
+          style={{ padding: "10px" }}
+        >
+          Find restaurants
+        </button>
       </form>
 
-      {loading && <p>Finding recommendations...</p>}
+      <div style={{ flex: 1, border: 'dotted white', borderRadius: '10px', padding: '1rem' }}>
+        {emptyText && <p>{emptyText}</p>}
+        {loading && <p>Finding recommendations...</p>}
 
-      {error && <p className="text-red-500 mt-4">{error}</p>}
+        {error && <p className="text-red-500 mt-4">{error}</p>}
 
-      {results.map((r) => (
-        <div
-          key={r.name}
-          style={{ border: "1px solid #ccc", padding: 12, margin: "8px 0" }}
-        >
-          <strong>{r.name}</strong> — {r.cuisine}
-          <br />
-          {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐ {r.rating}
-        </div>
-      ))}
+        {results.map((r) => (
+          <div
+            key={r.name}
+            style={{ border: "1px solid #ccc", padding: 12, margin: "8px 0" }}
+          >
+            <strong>{r.name}</strong> — {r.cuisine}
+            <br />
+            {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐ {r.rating}
+          </div>
+        ))}
+      </div>
     </motion.div>
   );
 }
