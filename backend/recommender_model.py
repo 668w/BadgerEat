@@ -90,6 +90,7 @@ def rating_score(rating, review_count):
 
 
 def normalize_weights(weights):
+
     default_weights = {
         "cuisine": 0.30,
         "distance": 0.20,
@@ -101,10 +102,11 @@ def normalize_weights(weights):
 
     if not weights:
         return default_weights
-
-    total = sum(float(weights.get(key, default)) for key, default in default_weights.items())
-    if total <= 0:
-        return default_weights
+    
+    for key, default in default_weights.items():
+        total = sum(float(weights.get(key, default))) 
+        if total <= 0:
+            return default_weights
 
     return {
         key: float(weights.get(key, default)) / total
