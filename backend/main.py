@@ -90,13 +90,14 @@ def rating_score(rating, review_count):
     Review count gives a small trust bonus.
     """
     normalized_rating = rating / 5
-    review_bonus = min(np.log1p(review_count) / 8, 1)
+    review_bonus = min(np.log1p(review_count) / 8, 1) # normalize the number closer to the range [0,1]
+    #So more reviews give a higher trust score, but slowly.
     return 0.8 * normalized_rating + 0.2 * review_bonus
 
 
 def normalize_weights(weights):
     default_weights = {
-        "cuisine": 0.30,
+        "cuisine": 0.35,
         "distance": 0.20,
         "budget": 0.15,
         "speed": 0.15,
@@ -106,10 +107,11 @@ def normalize_weights(weights):
 
     if not weights:
         return default_weights
-
-    total = sum(float(weights.get(key, default)) for key, default in default_weights.items())
-    if total <= 0:
-        return default_weights
+    
+    for key, default in default_weights.items():
+        total = sum(float(weights.get(key, default)))
+        if total <= 0:
+            return default_weights
 
     return {
         key: float(weights.get(key, default)) / total
