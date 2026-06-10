@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import Input from "../components/Input.jsx";
+import Map from "../components/Map.jsx";
 
 export default function Search() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [emptyText, setEmpty] = useState("Your recommendations will go here!");
+  const [pressedSearch, setPress] = useState(null);
 
   const [weights, setWeights] = useState({
     weight_cuisine: 0.3,
@@ -22,6 +23,7 @@ export default function Search() {
     const form = e.currentTarget;
     setLoading(true);
     setError(null);
+    setPress(true);
 
     try {
       const res = await fetch("/api/recommend", {
@@ -51,7 +53,6 @@ export default function Search() {
       setError("Couldn't reach the server. Please try again later.");
       setResults([]);
     } finally {
-      setEmpty("");
       setLoading(false);
     }
   }
@@ -102,7 +103,7 @@ export default function Search() {
       transition={{ duration: 0.3 }}
       style={{ display: "flex", gap: "20px", minHeight: "100%" }}
     >
-      <form onSubmit={handleSearch} style={{ flex: 1.5 }}>
+      <form onSubmit={handleSearch} style={{ flex: 1 }}>
         <fieldset
           className="flex flex-col gap-4 border rounded-lg p-6 w-full max-w"
           style={{ padding: "1rem" }}
@@ -190,8 +191,15 @@ export default function Search() {
         </button>
       </form>
 
-      <div style={{ flex: 1, border: 'dotted white', borderRadius: '10px', padding: '1rem' }}>
-        {emptyText && <p>{emptyText}</p>}
+      {pressedSearch && <div
+        style={{
+          flex: 2,
+          border: "dotted white",
+          borderRadius: "10px",
+          padding: "1rem",
+        }}
+      >
+        {pressedSearch && <p>"Your recommendations will go here!"</p>}
         {loading && <p>Finding recommendations...</p>}
 
         {error && <p className="text-red-500 mt-4">{error}</p>}
@@ -206,7 +214,10 @@ export default function Search() {
             {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐ {r.rating}
           </div>
         ))}
+
+        <Map restaurants={results} />
       </div>
+}
     </motion.div>
   );
 }

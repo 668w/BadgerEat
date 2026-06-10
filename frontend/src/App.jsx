@@ -8,8 +8,11 @@ import {
 } from "react-router-dom";
 import About from "./pages/About.jsx";
 import Search from "./pages/Search.jsx";
+import Map from "./components/Map.jsx";
 import { AnimatePresence, motion } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 
 import "./App.css";
 import buckylogo from "./assets/buckylogo.png";
