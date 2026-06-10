@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-
+#apply softmax to convert raw scores into probabilities, reads from data/restaurants.csv
 
 def softmax(scores, temperature=0.5):
     """
