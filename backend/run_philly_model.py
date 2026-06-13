@@ -11,15 +11,32 @@ import recommender_model
 
 # 1. Load cleaned Yelp CSV （clean_philly_restaurants.csv）
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).parent 
+#__file__ is the path of the current script
+#parent is the upper-level folder containing the script
+# so this sets BASE_DIR to the folder containing this script.
 
 raw_path = BASE_DIR / "clean_philly_restaurants.csv"
-data_dir = BASE_DIR / "data"
-data_dir.mkdir(exist_ok=True)
+data_dir = BASE_DIR / "data"#拼接一个 data 文件夹的路径
+data_dir.mkdir(exist_ok=True)#如果 data 文件夹不存在就自动创建，已存在则跳过（不报错）
 
 output_path = data_dir / "philly_restaurants.csv"
 
 df = pd.read_csv(raw_path)
+#df = pd.read_csv('/Users/john/project/clean_philly_restaurants.csv')硬编码路径，只在本地电脑上能跑。
+
+# manual correction for a known mislabeling issue:
+corrections = {
+    'Chima Steakhouse': 'brazilian'
+}
+df['category'] = df.apply(
+    lambda row: corrections.get(row['name'], row['category']), axis=1
+)
+
+# check the correction worked:
+result = df[df['category'] == 'brazilian']
+print(result)
+
 
 # 2. Apply functions
 

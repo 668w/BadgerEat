@@ -108,15 +108,23 @@ def normalize_weights(weights):
     if not weights:
         return default_weights
     
-    for key, default in default_weights.items():
-        total = sum(float(weights.get(key, default)))
-        if total <= 0:
-            return default_weights
-
-    return {
-        key: float(weights.get(key, default)) / total
+    values = {
+        key: float(weights.get(key, default))
         for key, default in default_weights.items()
     }
+
+    total = sum(values.values())
+
+    if total <= 0:
+        return default_weights
+    
+    normalized = {}
+
+    for key, value in values.items():
+        normalized[key] = value / total
+
+    return normalized
+    #return {key: value / total for key, value in values.items()}
 
 
 def recommend_restaurants(user_preferences, top_n=2):
@@ -216,3 +224,17 @@ class UserPreferences(BaseModel):
 def recommend(prefs: UserPreferences):
     results = recommend_restaurants(prefs.dict())
     return results.to_dict(orient="records")
+
+
+if __name__ == "__main__":
+    test_weights = {
+        "rating": 4,
+        "distance": 3,
+        "price": 2,
+        "cuisine": 1
+    }
+
+    result = normalize_weights(test_weights)
+
+    print(result)
+    print("sum =", sum(result.values()))
