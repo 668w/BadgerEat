@@ -141,7 +141,7 @@ export default function Search() {
                         [weight]: Number(e.target.value),
                       })
                     }
-                    className="w-24 accent-purple-500"
+                    className="w-24 accent-red-500"
                   />
                   <span className="w-8 text-right">{weights[weight]}</span>
                 </label>
@@ -155,7 +155,7 @@ export default function Search() {
                 <input
                   name="takeout"
                   type="checkbox"
-                  className="w-4 h-4 accent-purple-500"
+                  className="w-4 h-4 accent-red-500"
                 />
                 Takeout only
               </label>
@@ -174,7 +174,7 @@ export default function Search() {
                       weight_takeout: Number(e.target.value),
                     })
                   }
-                  className="w-24 accent-purple-500"
+                  className="w-24 accent-red-500"
                 />
                 <span className="w-8 text-right">{weights.weight_takeout}</span>
               </label>
@@ -197,9 +197,10 @@ export default function Search() {
           border: "dotted white",
           borderRadius: "10px",
           padding: "1rem",
+          minHeight: '80vh',
         }}
       >
-        {pressedSearch && <p>"Your recommendations will go here!"</p>}
+        {pressedSearch && <p>Your recommendations will go here!</p>}
         {loading && <p>Finding recommendations...</p>}
 
         {error && <p className="text-red-500 mt-4">{error}</p>}
@@ -214,6 +215,8 @@ export default function Search() {
             {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐ {r.rating}
           </div>
         ))}
+
+        <div style={{height: '10px'}}/>
 
         <Map restaurants={results} />
       </div>
