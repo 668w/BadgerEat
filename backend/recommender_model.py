@@ -154,6 +154,8 @@ def recommend_restaurants(user_preferences, top_n=5, weights=None):
             "price_level",
             "rating",
             "distance_miles",
+            "latitude",
+            "longitude",
             "score",
             "probability",
         ]

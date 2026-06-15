@@ -227,6 +227,10 @@ model_df["distance_miles"] = haversine_miles(
     df["latitude"],
     df["longitude"]
 )
+
+model_df["latitude"] = df["latitude"]
+model_df["longitude"] = df["longitude"]
+
 model_df["takeout"] = df["attributes"].apply(extract_takeout)
 model_df["fast_food_score"] = df["categories"].apply(fast_food_score)
 model_df["is_open"] = df["is_open"]
@@ -234,7 +238,6 @@ model_df["is_open"] = df["is_open"]
 # Keep useful original info too
 model_df["address"] = df["address"]
 model_df["categories"] = df["categories"]
-
 
 
 # 5. Clean missing values,drop rows missing critical info, reset index.
@@ -253,6 +256,8 @@ model_df = model_df.dropna(
         "rating",
         "review_count",
         "distance_miles",
+        "latitude",
+        "longitude",
         "is_open",
     ]
 ).copy()
