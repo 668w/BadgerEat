@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>BadgerEat 项目阶段汇报</title>
+  <style>
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Arial Unicode MS", sans-serif;
+      color: #171717;
+      line-height: 1.62;
+      margin: 44px 56px;
+      font-size: 13.5px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: #b00020;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 24px 0 8px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 4px;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 14px 0 4px;
+    }
+    .meta {
+      color: #555;
+      margin-bottom: 22px;
+    }
+    .summary {
+      background: #f6f6f6;
+      border-left: 4px solid #b00020;
+      padding: 12px 16px;
+      margin: 14px 0 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+    }
+    th, td {
+      border: 1px solid #d7d7d7;
+      padding: 7px 9px;
+      vertical-align: top;
+    }
+    th {
+      background: #f0f0f0;
+      text-align: left;
+    }
+    code {
+      font-family: Menlo, Consolas, monospace;
+      background: #f4f4f4;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    ul {
+      margin-top: 6px;
+    }
+    .footer {
+      margin-top: 28px;
+      color: #666;
+      font-size: 12px;
+      border-top: 1px solid #ddd;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>BadgerEat 项目阶段汇报</h1>
+  <div class="meta">作者：Jolin Wang　｜　阶段：本地可运行原型与推荐系统集成　｜　日期：2026-06-17</div>
+
+  <div class="summary">
+    <strong>阶段结论：</strong>BadgerEat 已完成从 Yelp 餐厅数据清洗、模型特征构建、概率推荐算法、FastAPI 后端接口，到 React 前端搜索页面和地图展示的端到端原型。当前系统已经可以在本地通过前端表单提交用户偏好，调用后端 <code>/api/recommend</code>，并返回餐厅推荐结果。
+  </div>
+
+  <h2>1. 项目目标</h2>
+  <p>
+    BadgerEat 是一个面向学生用餐场景的餐厅推荐系统。项目核心目标是根据用户输入的菜系、预算、距离、出餐速度、评分和是否需要外带等偏好，为用户推荐更匹配的餐厅，并通过网页界面和地图辅助用户理解推荐结果。
+  </p>
+
+  <h2>2. 当前完成情况</h2>
+  <table>
+    <tr>
+      <th>模块</th>
+      <th>完成内容</th>
+      <th>当前状态</th>
+    </tr>
+    <tr>
+      <td>数据处理</td>
+      <td>从 <code>clean_philly_restaurants.csv</code> 读取清洗后的 Yelp 数据，提取菜系、价格等级、外带、快餐程度、距离等模型字段。</td>
+      <td>已完成，可通过 <code>backend/run_philly_model.py</code> 重新生成 <code>backend/data/restaurants.csv</code>。</td>
+    </tr>
+    <tr>
+      <td>推荐模型</td>
+      <td>实现 cuisine、budget、distance、speed、rating、takeout 等评分函数，并使用权重加权与 softmax 生成概率排序。</td>
+      <td>已完成基础版本，可返回 Top-N 推荐。</td>
+    </tr>
+    <tr>
+      <td>后端 API</td>
+      <td>使用 FastAPI 实现 <code>POST /api/recommend</code>，接收用户偏好 JSON，返回推荐餐厅列表。</td>
+      <td>已完成，本地运行端口为 <code>localhost:8000</code>。</td>
+    </tr>
+    <tr>
+      <td>前端页面</td>
+      <td>使用 React + Vite 构建搜索页面，包含偏好输入、权重滑块、外带选项、结果列表和错误提示。</td>
+      <td>已完成本地原型，本地运行端口为 <code>localhost:5173</code>。</td>
+    </tr>
+    <tr>
+      <td>地图展示</td>
+      <td>使用 Leaflet / React-Leaflet 显示地图、餐厅 Marker 和 Re-center 按钮。</td>
+      <td>已集成，后续需进一步统一数据城市与地图默认中心。</td>
+    </tr>
+  </table>
+
+  <h2>3. 数据与特征工程</h2>
+  <p>
+    当前模型数据文件为 <code>backend/data/restaurants.csv</code>，由 <code>backend/run_philly_model.py</code> 生成。生成后的数据包含 4,377 条餐厅记录，字段包括：
+  </p>
+  <ul>
+    <li><code>id</code>, <code>name</code>, <code>address</code>, <code>categories</code></li>
+    <li><code>cuisine</code>, <code>price_level</code>, <code>rating</code>, <code>review_count</code></li>
+    <li><code>distance_miles</code>, <code>latitude</code>, <code>longitude</code></li>
+    <li><code>takeout</code>, <code>fast_food_score</code>, <code>is_open</code></li>
+  </ul>
+  <p>
+    数据处理脚本已完成关键字段转换：Yelp attributes 字符串解析、价格等级提取、外带可用性提取、菜系关键词归类、快餐/便利程度估计，以及基于校园中心点的 haversine 英里距离计算。
+  </p>
+
+  <h2>4. 推荐算法设计</h2>
+  <p>
+    当前推荐逻辑采用可解释的加权评分模型。每家餐厅会被计算多个子分数：
+  </p>
+  <ul>
+    <li><strong>菜系匹配：</strong>精确匹配得分最高，相关菜系组获得部分得分。</li>
+    <li><strong>预算匹配：</strong>价格等级越接近用户预算，得分越高。</li>
+    <li><strong>距离匹配：</strong>在最大距离内越近得分越高，超过最大距离则距离分为 0。</li>
+    <li><strong>评分可信度：</strong>结合星级评分和评论数量，避免只看评分忽略样本量。</li>
+    <li><strong>速度与外带：</strong>根据餐厅类别估计出餐便利性，并根据用户是否选择 takeout 调整。</li>
+  </ul>
+  <p>
+    最终分数通过用户权重组合，再用 softmax 转换为概率值，便于排序和展示推荐强度。
+  </p>
+
+  <h2>5. 前后端集成</h2>
+  <p>
+    前端在 <code>frontend/src/pages/Search.jsx</code> 中通过 <code>fetch("/api/recommend")</code> 调用后端。Vite 配置中已将 <code>/api</code> 代理到 <code>http://localhost:8000</code>，因此本地开发时需要同时运行前端和后端。
+  </p>
+  <h3>后端启动命令</h3>
+  <p><code>cd backend</code><br><code>.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000</code></p>
+  <h3>前端启动命令</h3>
+  <p><code>cd frontend</code><br><code>npm run dev</code></p>
+
+  <h2>6. 本阶段验证结果</h2>
+  <ul>
+    <li>已确认后端依赖可导入：FastAPI、Uvicorn、Pandas、NumPy。</li>
+    <li>已成功运行 <code>run_philly_model.py</code>，并生成 <code>backend/data/restaurants.csv</code>。</li>
+    <li>数据生成后脚本可打印推荐结果，例如 Japanese、预算 2、2 英里内、支持外带的 Top 10 餐厅。</li>
+    <li>前端页面已能显示搜索表单、权重滑块、结果区域和 Leaflet 地图。</li>
+  </ul>
+
+  <h2>7. 已发现的问题与风险</h2>
+  <ul>
+    <li><strong>城市/地图中心不一致：</strong>当前数据文件主要来自 Philadelphia 餐厅，但地图默认中心设置在 Madison。后续需要统一为 UW-Madison 数据，或将地图中心切换到 Philadelphia。</li>
+    <li><strong>模型逻辑重复：</strong><code>main.py</code> 和 <code>recommender_model.py</code> 中存在相似的推荐函数，后续可合并为单一模型模块，避免维护两份逻辑。</li>
+    <li><strong>输入校验仍较基础：</strong>前端和后端对预算、距离、权重范围的校验可以更严格。</li>
+    <li><strong>推荐解释不足：</strong>目前返回结果包含分数和概率，但前端尚未展示“为什么推荐这家”。</li>
+  </ul>
+
+  <h2>8. 下一阶段计划</h2>
+  <ul>
+    <li>统一数据城市和地图中心，确保推荐结果与地图位置一致。</li>
+    <li>整理后端代码结构，将推荐逻辑集中到 <code>recommender_model.py</code>，让 <code>main.py</code> 只负责 API。</li>
+    <li>增加推荐解释字段，例如 cuisine match、distance score、budget score。</li>
+    <li>完善前端结果卡片，显示地址、距离、评分、价格等级和推荐原因。</li>
+    <li>加入基础测试：数据生成脚本测试、API 请求测试、推荐结果字段测试。</li>
+    <li>准备部署方案，例如 Vercel 前端 + Render/Fly.io 后端，或统一 Docker 化。</li>
+  </ul>
+
+  <h2>9. 阶段总结</h2>
+  <p>
+    BadgerEat 当前已经从概念验证推进到可运行的全栈原型阶段。项目的核心链路已经打通：数据处理生成模型表、推荐模型计算餐厅排序、FastAPI 提供接口、React 前端提交用户偏好并展示推荐。下一阶段的重点应从“能跑通”转向“更一致、更可解释、更稳定”，特别是数据城市一致性、后端结构整理和推荐结果展示质量。
+  </p>
+
+  <div class="footer">
+    Generated from current local repository state. Key files: backend/run_philly_model.py, backend/main.py, backend/recommender_model.py, frontend/src/pages/Search.jsx, frontend/src/components/Map.jsx.
+  </div>
+</body>
+</html>
