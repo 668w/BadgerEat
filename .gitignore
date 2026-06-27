@@ -23,4 +23,3 @@ backend/clean_philly_restaurants.csv
 __pycache__/
 *.pyc
 .DS_Store
-backend/data/

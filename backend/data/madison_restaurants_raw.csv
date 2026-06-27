@@ -1,0 +1,516 @@
+id,name,cuisine,latitude,longitude,address,takeout
+452865400,Glass Nickel Pizza,pizza,43.0754979,-89.4667398,,0
+559494201,Noodles & Company,pasta,43.0614284,-89.5048026,,0
+591443374,The Cheesecake Factory,american,43.0574728,-89.5049543,West Towne Mall,0
+615009588,Chophouse,other,33.594747,-83.468621,South Main,0
+651773464,Sern Sapp,laotian;southeast_asian,43.0830613,-89.3648813,Williamson Street,0
+652738377,Toby's Supper Club,american,43.0440261,-89.302764,South Dutch Mill Road,0
+956773204,Willalby's,diner;pancake;american;sandwich;breakfast,43.0855479,-89.3608596,Williamson Street,0
+956773580,Glass Nickel Pizza,pizza,43.0940243,-89.3413101,,1
+956781837,China Buffet,chinese,43.1159191,-89.3250669,,0
+1006338535,World Buffet,other,43.057809,-89.5135864,,0
+1112503226,Green Owl Cafe,sandwich;burger;american,43.0922734,-89.3555633,Atwood Avenue,0
+1186772403,Bassett Street Brunch Club,american;breakfast,43.072509,-89.393561,West Johnson Street,0
+1186808271,Fabiola's,italian,43.0674605,-89.4075591,Regent Street,0
+1191241582,The Post,american,43.073022,-89.3844786,,0
+1221119720,Sumo Steakhouse & Sushi Bar,japanese,43.122831,-89.3148444,Parkside Drive,0
+1231227695,Chang Jiang,chinese,43.0324324,-89.477997,,0
+1345484708,Everly,american,43.0567739,-89.4288529,Monroe Street,0
+1345871043,Eno Vino,other,43.0732838,-89.5250481,,0
+1345873399,Gobi Mongolian Grill & Hot Pot,mongolian_grill;mongolian,43.0731731,-89.5264619,Junction Road,0
+1692599119,Twist Bar and Grill,other,43.0554234,-89.4958514,,0
+1709850691,Samba Brazilian Grill,brazilian,43.0753805,-89.3931402,W. Gilman Street,0
+1855692032,Crostini Sandwiches,italian,43.1028788,-89.3500185,North Street,0
+2143530216,Kingdom Restaurant,african,43.1288968,-89.3599872,Northport Drive,0
+2143577376,El Sabor de Puebla,mexican,43.1291328,-89.3606275,,0
+2295991249,Bandung Indonesian Restaurant,thai;indonesian;lunch;dinner,43.0768634,-89.374376,Williamson Street,0
+2296107853,Upstairs Downstairs Catering,regional,43.1201595,-89.324153,North Stoughton Road,0
+2470193429,Chang Hing Chop Suey,chinese,38.6789976,-90.1582602,,0
+2522478685,Maharani Indian Restaurant,indian,43.0717281,-89.3889332,,0
+2522478686,A La Brasa Mexican Grill,latin_american;mexican,43.0719063,-89.3892309,North Broom Street,0
+2522523789,Tornado Room,supper_club;steak_house;american,43.0725745,-89.3846171,South Hamilton Street,0
+2522523795,Johnny Delmonico's,steak_house,43.0739627,-89.3813335,South Pinckney Street,1
+2522523799,Marigold Kitchen,breakfast,43.0742033,-89.3815584,,0
+2522523802,Merchant,regional,43.0742056,-89.3810611,,1
+2522523826,Graze,regional,43.0750992,-89.3821801,South Pinckney Street,1
+2522523832,L'Etoile,french,43.0752162,-89.3823215,South Pinckney Street,0
+2522548783,Harvest,regional,43.0761429,-89.3836293,North Pinckney Street,0
+2522548788,Coopers Tavern,regional,43.0751263,-89.3861531,West Mifflin Street,0
+2522599269,Fugu Fusion,asian,43.0744795,-89.3937473,West Gilman Street,0
+2522752348,Los Gemelos,mexican,43.0751858,-89.3932394,,0
+2522752351,Asian Kitchen,asian,43.0745076,-89.3932398,,0
+2522752355,El Aguila Real,latin_american,43.0748938,-89.3891854,State Street,0
+2522752360,Hutong,chinese,43.0755982,-89.3772044,East Wilson Street,0
+2522802448,Strada,italian;pizza,43.0764595,-89.399408,,0
+2522840406,Buffalo Wild Wings,wings,43.0730316,-89.3983997,,0
+2522840409,Steenbock's,american,43.0725698,-89.4076626,North Orchard Street,0
+2522840411,QQ Express,asian,43.0731951,-89.4093442,,0
+2527415784,Oishi Japanese Restaurant,japanese,43.061128,-89.4010025,South Park Street,0
+2527415785,Sunny Pho,vietnamese,43.0607967,-89.4010189,South Park Street,1
+2527415786,Ichiban Sichuan,chinese,43.0606166,-89.4010861,South Park Street,0
+2527415787,Orient House,chinese,43.0603615,-89.4010119,,0
+2527415788,Taqueria Guadalajara,mexican,43.0555568,-89.3974839,,0
+2584271738,Taste Of India,indian,43.0570264,-89.4280731,Monroe Street,0
+2623542024,Marco's Pizza,pizza,34.7007023,-86.7871544,County Line Road,0
+2666663795,Backyard Burger,burger,32.4683405,-90.1312067,,0
+2666663798,Cups,coffee_shop,32.4672327,-90.1285594,,0
+2666663804,Seattle Drip Coffee,coffee_shop,32.4675082,-90.1323696,,0
+2666663825,Nagoya Sushi,sushi,32.4761324,-90.1423042,,0
+2670540410,Natt Spil,other,43.0745065,-89.379736,King Street,0
+2969004826,South Cantina,mexican,43.0718283,-89.4080244,,0
+2969012433,Harvest Grains,soup;salad;sandwich,43.0718851,-89.4081263,,0
+2969013747,Ginger Root,asian,43.0719204,-89.4082041,,0
+2983004112,Sardine,seafood,43.0759042,-89.3744672,Williamson Street,0
+2991072392,The Curve,diner;breakfast;lunch;american;sandwich;burger;pancake;waffle,43.0600163,-89.4005087,South Park Street,1
+2991634894,Luigi's Pizzeria,pizza,43.0546338,-89.4508606,South Midvale Boulevard,0
+3028964660,Mama Hamil's,home_style;southern;buffet,32.4447625,-90.1230293,,0
+3074143943,Donatos Pizza,pizza,34.6913218,-86.7189119,,1
+3137394159,Madtown Chicken N’ Fish,fried_chicken,43.0321661,-89.4980645,,0
+3151821562,The Icehouse,other,43.0791331,-89.3899892,,0
+3151821564,The Statehouse,american,43.0790923,-89.3895631,,0
+3151821565,The Boathouse,other,43.0793328,-89.3906212,,0
+3157963461,Greenbush Bar,italian,43.0677996,-89.4018325,Regent Street,1
+3157963462,Sweet Home Wisconsin,regional,43.0677902,-89.401673,Regent Street,0
+3227574169,Ian's Pizza on State,pizza,43.0748577,-89.3870632,,0
+3286951961,Swagat Indian Restaurant,indian,43.0752791,-89.5175333,North High Point Road,0
+3287036689,Sake,sushi,43.0616034,-89.4965423,Mineral Point Road,0
+3299301569,Rocky Rococo,pizza,43.0613058,-89.520794,,0
+3307011655,Toppers Pizza,pizza,43.0678992,-89.4088044,Regent Street,0
+3312441202,Lalos Restaurant,mexican,43.0830999,-89.4756186,University Avenue,0
+3324062445,Saigon Noodles,other,43.0571182,-89.4995001,,0
+3324062448,The Melting Pot,fondue,43.0571305,-89.500723,,0
+3328784682,Takara Japanese Restaurant,japanese,43.0503974,-89.474496,,0
+3378171950,Side Door Grill,grill,43.0754361,-89.393101,,0
+3445854949,Fusion,thai,32.4613614,-90.1102571,,0
+3540321706,Jia Mei Asian Kitchen,other,41.2833056,-72.5936874,Wall Street,1
+3547203353,Madison Coffee Shop,other,41.2798813,-72.5951189,Boston Post Road,0
+3702223839,Four Lakes Market,other,43.0779167,-89.4178509,,1
+3711907488,Highland Corner Grill,other,43.0722646,-89.4280026,,0
+3722176852,KJ's Curry Bowl,other,43.0652584,-89.5031916,Tree Lane,0
+3722180296,North and South,other,43.0612749,-89.4959479,,0
+3737332669,Cadre,french,43.0724582,-89.429759,University Avenue,0
+3791317264,Moxie,other,41.2819477,-72.5935794,Wall Street,0
+3814744526,La Placita,mexican,34.7097843,-86.7413606,Hughes Road,1
+3878550088,Little China,chinese,34.6917456,-86.717636,,0
+3881324220,Gyro Uno,gyros,34.683311,-86.736718,,0
+3884198489,Crickets,burger;wings,34.6809919,-86.7528026,Sullivan Street,0
+3884198499,New China,chinese,34.683447,-86.7400289,,0
+3884198503,Apple Lane Farms,other,34.6835294,-86.7392648,,0
+3884198510,Guadalajara Jalisco - Mexican Restaurant,mexican,34.6830911,-86.7388766,,0
+3884198511,Wings to Go,other,34.6828668,-86.7388334,,0
+3935973187,Pancake Cafe,breakfast;diner,43.0489426,-89.5037071,,0
+3969685531,Forage Kitchen,other,43.0753039,-89.5288853,,0
+3983348610,Sa-Bai Thong,other,43.0571595,-89.5001446,,0
+3989188972,Toppers,pizza,43.0610914,-89.5188208,,0
+3994198599,La Mestiza,other,43.056001,-89.4943402,,0
+4085791927,So Gong Dong,korean,43.0747128,-89.3950098,State Street,0
+4127108042,Tandoori House,indian,43.0562911,-89.4978881,,0
+4156434089,Mirch Masala,indian;nepalese,43.0583386,-89.4955137,,0
+4274305197,O.E.C. Japanese Express,japanese,32.4682589,-90.1333246,Grand View Boulevard,1
+4274305202,El Potrillo,mexican,32.4684435,-90.1333141,Grand View Boulevard,0
+4274447686,Dickey's Barbecue Pit,barbecue,32.4642906,-90.1344036,Grand View Boulevard,1
+4274447687,LongHorn Steakhouse,steak_house,32.4641066,-90.1335372,Grand View Boulevard,0
+4274447688,Jason's Deli,sandwich,32.463193,-90.1342424,Grand View Boulevard,1
+4420707585,China Wok,asian,43.0944579,-89.3641615,Fordem Avenue,1
+4420722628,Banzo,greek,43.101573,-89.3648924,Sherman Avenues,0
+4571754795,Sala Thai,thai,43.0987891,-89.3338335,South Fair Oaks Avenue,0
+4571754797,Fair Oaks Diner,diner;breakfast,43.0985655,-89.3341657,South Fair Oaks Avenue,0
+4600805802,Big Sur Cantina,mexican,43.0611416,-89.5116931,,0
+4614285654,The Harvey House,other,43.0682597,-89.3950557,West Washington Avenue,0
+4638924048,Cento,italian,43.0742816,-89.3873086,West Mifflin Street,0
+4725933705,Biladi  Grill,mediterranean,40.7581496,-74.4142442,Main Street,0
+4725935409,Palm Thai,thai,40.7581691,-74.4142758,Main Street,0
+4737362885,China Star,chinese,34.7541229,-86.7474694,,0
+4868783486,Tavernakaya,japanese,43.0743595,-89.3820804,East Main Street,0
+4909754563,Saffron Indian Restaurant closed,indian,34.7318473,-86.7880916,County Line Road,1
+4956944559,Ogdens North Street Diner,diner,43.1066767,-89.351432,North Street,1
+5017044586,Tempest,seafood,43.073952,-89.379652,,0
+5180228467,Robinia Courtyard,other,43.0816304,-89.3735324,,0
+5180326898,Rosie's Coffee Bar & Bakery,bakery;coffee_shop;diner,43.0698548,-89.3257136,,0
+5180326900,Rocky Rococo,pizza,43.0703547,-89.3254358,,0
+5184881351,Hald,indian,43.0595627,-89.5121416,,0
+5189713945,Takuma Japanese Restaurant,japanese;sushi,40.7569928,-74.414498,Lincoln Place,1
+5189713948,Romanelli's Italian Eatery,pizza;pasta;salad,40.7569207,-74.4144081,Lincoln Place,1
+5264735752,Laredo's,mexican,43.0504012,-89.4746452,,0
+5264735754,Tai's Asian Bistro,asian,43.0519105,-89.4755902,,0
+5363782830,Oliva Italian & Mediterranean Cuisuine,italian;pizza;mediterranean,43.076075,-89.5183599,,0
+5425792364,Dave & Buster's,american,43.0553642,-89.5059355,,0
+5465861344,Bonfyre Grill,steak;seafood;american,43.0345983,-89.4224121,,0
+5465861345,Migrants,mexican,43.0346005,-89.4220978,,0
+5465861346,Unknown,other,43.0345363,-89.4206497,,0
+5473218359,Hank's Burgers and Fish Fry,burger;american,43.0793408,-89.3232729,,0
+5548617660,Gloria's Mexican Restaurant,mexican,43.073291,-89.5265755,,0
+5548617662,Pho Nam Noodle House,vietnamese,43.0734753,-89.5267173,,0
+5557859108,Ian's Pizza,pizza,43.0729056,-89.395692,North Frances Street,1
+5557859109,Dotty Dumpling's Dowry,burger,43.0728214,-89.3956928,North Frances Street,0
+5557877442,Sabores Fusion Grill,mexican,43.0745613,-89.3933139,,0
+5574746241,HWY1,mexican,43.0567182,-89.4289622,Monroe Street,1
+5584566086,Senjoy,chinese,43.0730203,-89.398256,University Avenue,0
+5611826734,Ha Long Bay,thai;vietnamese;lao,43.0855963,-89.360778,Williamson Street,1
+5627816378,Salsarita's Fresh Mexican Grill,tex-mex,34.7526128,-86.7512562,Hwy 72 W,0
+5630838427,Taqueria El Jalapeño,other,43.0380077,-89.4524265,South Midvale Boulevard,0
+5631141342,Salvatore's Tomato Pie's,pizza,43.0811313,-89.3755897,North Livingston Street,0
+5642276660,Osteria Papavero,italian,43.0740765,-89.3793627,East Wilson Street,0
+5642308354,Lucille,pizza,43.0745354,-89.3814973,King Street,1
+5642484848,Gooseberry,american,43.0759027,-89.3820376,,0
+5661434237,Mad Seafood Boiler,seafood,43.0752728,-89.3908059,West Gorham Street,0
+5667112887,Diego's Mexican Grill,other,38.7723426,-85.4158686,Lanier Drive,1
+5695163396,Pat O'Malley's Jet Room,diner;breakfast,43.1398901,-89.3266566,Corben Court,0
+5700046324,Sakura Sushi and Steak House,japanese,34.7322122,-86.7881019,County Line Road,0
+5744931709,Ramen Station,noodle,43.0540439,-89.3968179,,0
+5983730442,RED,asian;sushi,43.0724396,-89.3878205,West Washington Avenue,0
+5988219164,Rio Grande,other,36.3978924,-79.9701136,New Market,0
+6058290610,Beignet Cafe Madison,louisiana,34.7492961,-86.7402858,Hughes Road,0
+6169850747,Il Mondo Vecchio,italian,40.7586339,-74.4145784,,0
+6184990706,Teriyaki Madness,other,34.7541412,-86.737544,Hwy 72 W,0
+6276011248,Circle Pizza,pizza,41.3588503,-72.6377137,,0
+6283669993,Glass Nickel Pizza,pizza,43.0162379,-89.5105749,,0
+6332223015,Noodles & Company,pasta,43.1253766,-89.3097202,,0
+6392030295,FreshFin Poke,sushi,43.0733748,-89.394044,,0
+6400823760,Adamah Neighborhood Table,jewish;smoothie;middle_eastern,43.0756389,-89.396089,,0
+6404917409,The Wonder Bar,steak_house,43.0521541,-89.379694,,0
+6446737379,Clyde's BBQ,barbecue,34.7340848,-86.7855247,County Line Road,0
+6486937059,Nicky's Firehouse Pizza,pizza,40.7591409,-74.4141812,,0
+6486937067,Jungle Juice,other,40.7584166,-74.4146826,,0
+6486937072,Daddy Matty's BBQ,other,40.7589745,-74.4133146,,0
+6493298651,Shanghai Jazz,asian,40.759642,-74.4162306,,0
+6493298654,54 Main Bar & Grille,other,40.7590478,-74.4151962,,0
+6493298655,Harvest Bistro,other,40.7591483,-74.4153541,,0
+6496279986,Nam's Noodle,vietnamese,43.0678763,-89.4084574,Regent Street,0
+6496483621,Rocco's Tuscany Bar and Grille,italian,40.7594644,-74.4158349,,0
+6532337658,Taj Indian Cuisine and Bar,indian,43.0622125,-89.401024,South Park Street,0
+6532339308,Pizza Hut,pizza,43.0613684,-89.4010003,South Park Street,0
+6532573776,El Pastor,mexican,43.0440247,-89.3944759,,0
+6578978809,Tienda Los Gemelos,other,43.0558022,-89.4976036,Odana Road,0
+6610458414,Madistan,mediterranean;middle_eastern;shawarma;indian,43.0730464,-89.3937681,North Bassett Street,0
+6634244574,A La Brasa #2,mexican,43.0694174,-89.3895603,South Bassett Street,0
+6699327130,Chin's Asia Fresh,asian,43.0753153,-89.5284077,,0
+6776001050,Viet Town,vietnamese,43.1290989,-89.3038494,Zeier Road,0
+6778465292,Kobe Sushi Hibachi Express,japanese,34.7492478,-86.7403687,Hughes Road,0
+6779664713,King of Falafel,mediterranean,43.054457,-89.3963621,,0
+6795569429,Lao Laan-Xang,asian;lao,43.0928072,-89.3519605,Atwood Avenue,0
+6830959034,Italian Village Pizza,pizza,40.7498354,-74.3987523,Main Street,0
+6893718470,Sequoia Ramen & Sushi Lounge,ramen;sushi,43.0648314,-89.4169059,,0
+6897154862,Dickey's Barbecue Pit,barbecue,43.1332638,-89.2991844,,0
+7024502062,5 Star Korean BBQ,korean,43.0772089,-89.3763614,,0
+7041241670,Vintage Brewing Co. Capitol East,grill,43.0809666,-89.3747447,East Washington Avenue,0
+7068038652,Tokyo Sushi,sushi,43.0826069,-89.3649538,Williamson Street,0
+7103345398,El Rancho Mexican Grill,mexican,43.0837856,-89.3033525,,0
+7126905500,Draper Brothers Chophouse,italian;steak_house,43.0766692,-89.383902,North Hamilton Street,0
+7140638387,Enrique's Market,mexican,43.1340505,-89.3720059,,0
+7140638388,Pizza Hut,pizza,43.1340204,-89.3699395,Northport Drive,0
+7180420369,Ru Yi Hand Pulled Noodle,chinese,43.0749081,-89.3909572,State Street,0
+7189388764,Heritage Tavern,american,43.0767213,-89.3832398,East Mifflin Street,0
+7369644694,Chang Jiang,chinese,43.0162353,-89.5103681,,0
+7866085095,Healthy Italia,other,40.7589148,-74.4155264,,0
+7866085100,Nahm,thai,40.7591324,-74.4158767,,0
+7866085101,Bagel Chateau,bagel,40.7590516,-74.4157563,,0
+7866085107,Madison Bagel,bagel,40.7582926,-74.4158451,,0
+8044377534,Ashirwad,indian,43.0748644,-89.3877338,State Street,0
+8069368096,Pasture & Plenty,regional,43.0719415,-89.4283998,,1
+8086243479,Mission BBQ,barbecue,43.1296141,-89.3047634,,0
+8415475188,The Mediterranean Joint,mediterranean;turkish,43.076822,-89.3744356,Williamson Street,0
+8505198886,Taiwan Little Eats,asian,43.0749076,-89.3908218,State Street,0
+8505198887,Himali Chulo,nepalese,43.0749005,-89.3907208,State Street,0
+8572031832,I Love Sushi,japanese;sushi,34.6842882,-86.7171283,Outfield Drive,0
+8597023273,Toppers Pizza,pizza,43.1256072,-89.3127128,,0
+8600883489,City BBQ,barbecue,43.0611274,-89.5034641,,0
+8773830621,Habanero's,mexican,43.1286516,-89.3608963,,0
+8778022731,Fartelli's Deli,other,40.7593134,-74.4155871,,0
+8778022738,Tino's Artisan Pizza Company,other,40.760231,-74.4165654,,0
+8778022740,Osteria Trevi,italian,40.760475,-74.417,,0
+8778022744,C&J's Deli,other,40.7607595,-74.4170992,,0
+8778022808,Il Gocinno,other,40.7592169,-74.4160431,,0
+8949860974,Izakaya Kuroyama,japanese,43.0747228,-89.3926053,State Street,1
+8969922202,Palette Bar & Grill,american,43.0823948,-89.3727431,,0
+8980711824,Kawasaki,japanese,43.1278754,-89.3009458,,0
+8980711825,Hmong Kitchen,asian,43.1280612,-89.3009584,,0
+8980711827,Dumpling House,asian,43.12825,-89.3012562,,0
+8994918408,Madison Prime Steak House,steak_house,41.2788896,-72.6276634,Boston Post Road,0
+9068716875,Naples 15,italian,43.07723,-89.3815938,North Butler Street,0
+9125264151,Strings Ramen,noodle,43.0726566,-89.3956815,N Frances St;North Frances Street,0
+9191892121,Señor Machetes,mexican,43.0750573,-89.3810291,East Main Street,0
+9249594437,Tony Boy's,other,40.7660404,-74.4199651,,0
+9249594466,Madison Wok,other,40.7504695,-74.3989474,,0
+9249594469,Begum Palace,other,40.7498767,-74.398712,,0
+9249594471,La Rosa,other,40.7497401,-74.3988428,,0
+9249594472,Yuki Hana Sushi,sushi,40.7495348,-74.3989554,Main Street,0
+9249594477,DAO Madison,chinese,40.7516948,-74.4030511,Main St,0
+9249594512,The Waverly Restaurant,other,40.7583012,-74.4152311,,0
+9262192005,Casa Blanca,mexican,34.7559687,-86.7426957,Hwy 72 W,0
+9313236635,Taste of Sichuan,chinese,43.0747012,-89.3942545,,0
+9410942247,Canteen,mexican,43.0727671,-89.3840946,South Hamilton Street,0
+9435273717,Little Tibet,other,43.0837868,-89.3769368,East Johnson Street,0
+9654161217,The Red Pepperoni,other,38.7388054,-85.3928952,West Main Street,0
+9669189765,Curry in the Box,curry;thai,43.0746452,-89.4392153,University Avenue,1
+9760608661,Super Chix,chicken,34.6885465,-86.7166615,Moon Shot Drive,0
+9760608662,Prohibition,gastropub,34.6882373,-86.7166656,Moon Shot Drive,0
+9760700733,Moe's Original BBQ,barbecue,34.6809901,-86.7230782,Saint Louis Street,0
+9834639623,Godfather's Pizza,pizza,33.5623964,-83.4965859,,0
+9851796326,Bandit Tacos & Coffee,coffee_shop;mexican,43.0681727,-89.3948944,,1
+10016351963,Maharana Restaurant,indian,43.1222437,-89.3107486,,0
+10136178828,Hot Lunch,sandwich,43.0822492,-89.3795873,East Johnson Street,0
+10272077475,Fancy roll plus,ice_cream,43.0584922,-89.5048191,,0
+10272077476,Tacos ady,mexican,43.0585171,-89.5049518,,0
+10536178209,Bar Corallini,italian;italian_pizza,43.0922707,-89.354489,Atwood Avenue,0
+10577941111,Conrad's Grill,sandwich,43.0747141,-89.3950938,State Street,0
+10582113542,Korill Hut Korean BBQ & Hot Pot,korean,43.125707,-89.3061235,,0
+10612572893,Creme Brew Lait,coffee_shop,34.7291892,-86.7504991,Wall Triana Highway,0
+10794164225,Bob's Restaurant & Catering,other,36.3867156,-79.9597931,South Market Street,0
+10795242200,Southern Spirits,other,36.3876777,-79.9585059,East Murphy Street,0
+10795266714,Fuzzy's BBQ,other,36.3924424,-79.9693582,Highway Street,0
+10795266721,El Puente Mexican Restaurante,other,36.3945972,-79.9677864,B E Shaffer Drive,0
+10795266724,Rio Grande,other,36.3978033,-79.9682772,New Market,0
+10795266728,Ronni's Restaurant,other,36.3967648,-79.9673787,New Market,0
+10795266733,Mayflower Seafood Restaurant,other,36.40091,-79.9710882,Midtown Arcade,0
+10910333177,Double 10 Mini Hot Pot,chinese,43.0765893,-89.3749168,Williamson Street,0
+10932529753,Thai Basil,thai,43.0749549,-89.4475799,University Avenue,0
+11160003140,Crisp & Green,other,43.0612293,-89.5031784,,0
+11201281107,Chocolate Shoppe Ice Cream,ice_cream,43.0849612,-89.2782743,Gemini Drive,0
+11208803891,Casetta Kitchen & Counter,sandwich,43.073117,-89.3869013,West Washington Avenue,0
+11251886011,Turkish Kitchen,turkish,43.0575381,-89.4286133,Monroe Street,0
+11251886012,Fairchild,american;seafood;pasta,43.0575471,-89.4281429,Monroe Street,0
+11304783120,ChuckWagon BBQ,barbecue,34.7525935,-86.7514659,Hwy 72 W,0
+11329525143,Al Shish Palace,arab,34.7491083,-86.7402894,Hughes Road,0
+11337173609,Yume Sushi,sushi;asian,43.0746087,-89.3934389,State Street,0
+11347050127,Edgar's Bakery,bakery,34.6865258,-86.7175818,Stadium Way,0
+11347050128,Taco Mama,mexican,34.6808905,-86.7228711,Saint Louis Street,0
+11347050129,SaZa,italian,34.6811296,-86.7234568,Town Madison Boulevard,0
+11390453917,Ahan,southeast_asian,43.0780433,-89.3720478,,0
+11447388408,Brothers Café,somali,43.0480049,-89.5026128,South Gammon Road,0
+11481066665,Camp Cantina,mexican,43.0675344,-89.4128725,Regent Street,0
+11487142310,Eat Xpress,chinese,43.0752098,-89.3909228,West Gorham Street,0
+11488199416,Sultan,punjabi;south_asian,43.0820157,-89.3663893,Williamson Street,0
+11528233854,Pizza Hut,pizza,43.0845372,-89.2995665,Cottage Grove Road,0
+11543125598,Butterbird,chicken;burger;american,43.0678768,-89.4055202,Regent Street,0
+11548459312,Jalisco Cocina Mexicana,mexican,43.0747681,-89.3812303,King Street,0
+11681927402,Pizza Hut,pizza,43.0610054,-89.5122859,Mineral Point Road,0
+11833834069,Mishqui Peruvian Bistro,peruvian,43.074499,-89.3792919,King Street,0
+11874592125,Buck's Pizza,pizza,43.0834732,-89.3218556,,0
+11874818969,Jardin,other,43.0814739,-89.3735931,East Washington Avenue,0
+11950284463,Portofino Pizzeria,pizza,41.3595517,-72.6361238,Old Toll Road,0
+11950629981,Unknown,american,33.5583614,-83.4753408,,0
+11997811893,Turn Key Supper Club,steak;brunch;american;fish,43.0886272,-89.3648587,East Washington Avenue,0
+12030199280,Mint Mark,american,43.0918897,-89.3604861,East Washington Avenue,0
+12060250664,IHOP,breakfast;pancake,33.5607437,-83.4787576,,0
+12113084280,Luchador Tequila & Taco Bar,mexican,43.0749799,-89.3949378,,0
+12122687704,88 King Buffet,chinese,38.780718,-85.3794899,,0
+12142980714,Zen Ramen Lounge,ramen,43.0851491,-89.3009211,,0
+12142980717,Rue Bourre,cajun,43.0853604,-89.3003409,,0
+12326785067,Miranda's Restaurant,american,38.3819897,-78.2562477,,0
+12365120472,Kpeppers,other,43.0731445,-89.5256192,,0
+12368149482,AMA,other,43.0782116,-89.3708412,,0
+12368220428,Feast,other,43.0797564,-89.3695341,,0
+12415880767,Molten Monkey,pizza,43.0847747,-89.375969,East Johnson Street,1
+12494926626,Hamburgers Hinkle,burger;sandwich,38.7365649,-85.3809993,West Main Street,1
+12505361082,Tibet Kitchen,asian,43.0496458,-89.5027001,South Gammon Road,1
+12603871036,Chin Up,chinese,43.0734255,-89.3952465,West Gilman Street,0
+12703787548,Taigu Noodles,chinese,43.0743704,-89.4726197,,0
+12724389604,Cafe MiMi,korean,43.0676896,-89.4239598,South Allen Street,0
+12838370879,Viet Kitchen Phở & Bánh mì,vietnamese,43.050409,-89.4753389,South Whitney Way,0
+12838423896,Fya Side Kitchen,jamaican,43.0640622,-89.4182143,Monroe Street,0
+12845159435,Petra Bakery and Restaurant,mediterranean;middle_eastern,43.053026,-89.4862713,Odana Road,0
+13064704460,Rare Steakhouse,steak_house,43.0752211,-89.3860122,,0
+13064704461,Eloura,mediterranean,43.0753496,-89.3858211,West Mifflin Street,0
+13064704464,CIRC,other,43.0755724,-89.38677,,0
+13088211601,Nonno's Ristorante Italiano,italian;italian_pizza,43.0495902,-89.4741005,South Whitney Way,0
+13110668442,Delices De Awa,african,43.0922325,-89.3534371,,0
+13195921898,Custom Mac & Cheese Bar,macaroni_and_cheese,43.0745236,-89.3959737,,0
+13196117002,Jacknife,sushi,43.0845333,-89.3706894,,0
+13196928187,Baked Wings and Things,chicken,43.0749582,-89.3899534,,0
+13246202602,Hot Pot 608,chinese;hot_pot,43.0742137,-89.4375097,University Avenue,0
+13246210081,NORI Sushi & Grill,sushi,43.0747333,-89.4394301,University Avenue,0
+13246456411,Captain Frank Seafood Boiler,seafood,43.1280893,-89.3012534,,0
+13246456413,Nice Flavor Stir Fry,chinese,43.1280285,-89.300731,,0
+13264819061,Garibaldi,mexican,43.0755845,-89.3794361,South Butler Street,0
+13265735567,One Prime,steak_house,43.0737841,-89.3790639,East Wilson Street,0
+13271050595,The Downtowner,other,38.7360828,-85.3798739,,0
+13296700849,Osteria Novella,italian,43.0746097,-89.4390314,University Avenue,0
+13312456627,Palio,italian,43.073817,-89.3789211,,0
+13312456628,Casey's Tavern,american,43.0738119,-89.3788573,,0
+13312456629,Real Seafood Co,seafood,43.0737539,-89.3788865,,0
+13312456630,Senora Machetes,mexican,43.0737581,-89.3789566,,0
+13346179301,Kristos,greek,32.4572741,-90.113957,,0
+13356708060,Hot 'n Spicy,thai;lao,43.070074,-89.3254135,Monona Drive,0
+13374748148,GM Bhan Mi,vietnamese,43.0740562,-89.3912663,West Johnson Street,0
+13413565901,Ancora Cafe + Bakery,other,43.0745177,-89.3812218,King Street,0
+13464385332,El Imperio Mexican Food,mexican,43.016011,-89.4995375,Maple Grove Drive,0
+13532398905,The Walking Jerk,other,43.0402652,-89.3945501,South Park Street,0
+13533258383,Gyro Guyz,greek,43.0495267,-89.5027054,South Gammon Road,0
+13588531153,Flaming Wok,chinese,43.1205,-89.3089609,Lien Road,0
+13659925160,PJ's Coffee,coffee_shop,34.7072902,-86.7482348,Browns Ferry Road,0
+13674250245,Cubarican’s Cocina,cuban,43.0917142,-89.3549198,Atwood Avenue,0
+13687686366,Eggs Up Grill,american,34.7075892,-86.7435868,Hughes Road,0
+13687738040,The Peach Cobbler Factory,dessert,34.7075337,-86.7436027,Hughes Road,0
+13687738058,PITA Mediterranean Street Food,mediterranean,34.7074761,-86.7435919,Hughes Road,0
+13687760967,Golden China Restaurant,chinese,34.7072759,-86.7439187,Hughes Road,0
+13688809501,Drake,pizza,38.7358885,-85.3788692,Mulberry Street,0
+13694147100,Lost Pizza Co.,pizza,34.7016947,-86.7414153,,0
+13765344372,Fullin's Asian Cuisine,chinese;asian,34.750031,-86.7546411,,0
+13788155977,Comomango,other,41.2813702,-72.5937778,wall street,0
+13809831526,The Chop House,steak_house,34.6720254,-86.748348,Graphics Drive,0
+13815072505,Applebee's,american,34.7072565,-86.7425668,Hughes Road,1
+13846856469,River Oak Chop House,other,38.737239,-85.3862106,,0
+13846856481,Hong Kong Kitchen,chinese,38.7360581,-85.3800366,,0
+13846856482,Red On Main,other,38.736082,-85.379327,,0
+13846856485,Rivertown Grill,other,38.7357724,-85.3774985,,0
+43929664,Dynasty II,chinese,43.0344339,-89.4235603,West Beltline Frontage Road,0
+43929764,Rocky Rococo,pizza,43.035581,-89.4100495,,0
+44000625,Pizza Hut,pizza,43.0160628,-89.4970617,Maple Valley Drive,0
+44001113,Great Wall,chinese,43.0352606,-89.4536171,,0
+44001546,Denny's,american,43.0582387,-89.5021447,,0
+44001808,Olive Garden,italian,43.0602458,-89.5044665,,0
+44001809,LongHorn Steakhouse,steak_house,43.059409,-89.5035106,South Gammon Road,0
+49982472,Outback Steakhouse,american;steak,43.0658847,-89.5239676,Junction Road,0
+62166419,Chili's,tex-mex,43.0586397,-89.508438,,0
+102381306,Haven,other,43.0743294,-89.3945652,W Gilman,0
+102755348,Hong Kong Cafe,chinese,43.0675577,-89.4043009,South Mills Street,0
+105672042,Cracker Barrel,american,43.1296039,-89.2934306,East Springs Drive,0
+105682509,Red Robin,burger,43.1312784,-89.2976525,,0
+105682530,Applebee's,american,43.1300232,-89.3039784,,0
+105682540,Red Lobster,seafood,43.1280127,-89.3072151,,0
+105682542,Olive Garden,italian,43.1263163,-89.3093587,,0
+105682544,TGI Fridays,american,43.1313514,-89.2984739,,0
+105823620,Chuck E. Cheese,pizza,43.0585362,-89.497288,Grand Canyon Drive,0
+105823671,La Taguara Bar & Grill,venezuelan,43.1354949,-89.2908329,Crossroads Drive,0
+105992535,Texas Roadhouse,steak_house,43.133703,-89.2987611,,0
+105992538,Hooters,burger,43.1320879,-89.3015139,,0
+106045829,Denny's,american,43.1231503,-89.3142978,Thierer Road,1
+106328260,Beef Butter BBQ,barbecue,43.1297081,-89.362745,North Sherman Avenue,0
+107017270,Applebee's,american,32.4677066,-90.1301017,,0
+107261605,The Journey,chinese;asian;sushi;buffet,43.1204612,-89.3060359,Lien Road,0
+107261614,Laredo's Mexican Restaurant,mexican,43.120387,-89.3146416,Lien Road,0
+107263381,IHOP,breakfast;pancake,43.1301591,-89.3064488,East Washington Avenue,0
+107264320,Perkins,american,43.1359116,-89.2994305,,0
+157031960,Nani Restaurant,buffet;japanese,43.055133,-89.497476,Grand Canyon Drive,0
+157654343,Monty's Blue Plate Diner,american;breakfast;burger;diner;pancake,43.0923856,-89.3519388,Atwood Avenue,0
+188535750,Unknown,american,34.6933767,-86.7495784,,0
+188535751,Old Black Bear Brewing,other,34.6933248,-86.7484702,Main Street,0
+224607281,Silk Road,tajik,43.0442995,-89.3945123,South Park Street,0
+236641755,Copper Top Restaurant,diner,43.0453814,-89.4739004,Schroeder Road,0
+255228516,The Old Fashioned,regional;supper_club;american,43.076292,-89.3835622,North Pinckney Street,0
+257372135,Pizza Hut,pizza,38.7752374,-85.3974157,,0
+260183477,Mad Rabbit Cafe,american,43.0782471,-89.371079,Williamson Street,1
+265142748,Chen's Noodles & Dumplings,asian,43.0746871,-89.3939721,State Street,0
+274059853,Lallande,american;french,43.0647115,-89.4170722,Monroe Street,0
+274102452,Mickies Dairy Bar,american;breakfast,43.0674336,-89.412987,Monroe Street,0
+282291147,Baldwin Street Grille,american,43.0876071,-89.3663254,East Washington Avenue,0
+291572181,Famous Dave's,barbecue,43.057821,-89.4001276,,1
+295265187,Nautilus Diner,other,40.7575979,-74.4135938,,0
+301610188,Delaney's,other,43.0580035,-89.4954881,Grand Canyon Drive,0
+306596403,Cranberry Creek Restaurant & Catering,american,43.0477426,-89.3402714,Lake Point Drive,0
+315250983,Curbside Cafe,regional,44.7982739,-69.8838787,Main Street,0
+315251001,Madison House of Pizza,pizza,44.7977537,-69.8830952,Main Street,1
+316613887,Blue Moon Bar & Grill,burger;american,43.0721257,-89.4296967,University Avenue,0
+324539411,The Original Pancake House,breakfast;pancake,43.0833564,-89.4759465,University Avenue,0
+325535368,Prost!,german,43.0773482,-89.3799082,East Washington Avenue,0
+325797846,Otto's Restaurant & Bar,other,43.0600242,-89.4906275,,0
+339083288,Pizza Brutta,pizza,43.0651388,-89.4163822,Monroe Street,1
+345753996,Alchemy,american,43.0924253,-89.355398,Atwood Avenue,0
+345754680,Tex Tubb's Taco Palace,tacos,43.0918319,-89.3548433,Atwood Avenue,0
+345756208,Stalzy's Deli,deli,43.0937297,-89.3448791,Atwood Avenue,1
+345756211,Starkweather Brewing Company,gastropub,43.0937004,-89.3457202,Atwood Avenue,0
+345773990,Monsoon Siam,thai,43.0937972,-89.3475214,Atwood Avenue,0
+359839963,Noodles & Company,pasta,43.0749443,-89.3894945,,1
+360373041,The Beer Hog,pizza;mexican,34.7110638,-86.745781,Plaza Boulevard,0
+360379391,Old Mexico Cantina,mexican,34.7062295,-86.7438918,Browns Ferry Road,0
+361992422,Pizza Extreme,pizza,43.0672094,-89.4142053,,0
+371040996,Perkins,american,43.0355041,-89.4086721,,0
+371450162,Parkway Family Restaurant,other,43.035959,-89.4051018,,0
+377060726,Weary Traveler Free House,regional,43.0832187,-89.3640003,Williamson Street,0
+384543034,"Champy""s Chicken",other,34.6906689,-86.7188264,,0
+384775006,Miso Happy,japanese,34.6802187,-86.738339,Intercom Drive,0
+384775029,Unknown,other,34.6766097,-86.7502102,,0
+384775037,Tenders,fried_chicken,34.6811925,-86.7388198,Intercom Drive,0
+384891474,Pizza Hut,pizza,34.6785232,-86.7487814,Madison Boulevard,0
+384891531,Madison House of Pizza,pizza,34.6811214,-86.7421995,Madison Boulevard,0
+384891578,Unknown,other,34.6793248,-86.7467949,,0
+385639178,Buraka,ethiopian,43.0836361,-89.3642494,Williamson Street,1
+396428429,Jason's Deli,sandwich,43.0600404,-89.5089856,Mineral Point Road,0
+403142981,El Vaquero,mexican,44.0073958,-97.1164571,2nd Street Northwest,0
+403154400,Second Street Diner,other,43.999319,-97.109248,,0
+403163032,Pizza Ranch,pizza,44.0070733,-97.129843,,0
+416298139,Capitol Chop House,steak_house,43.0728718,-89.3804409,,0
+432779587,El Pollo Rumbero,mexican,43.0390127,-89.3865263,Sirloin Strip,0
+433662497,El Rancho Mexican Grill,mexican,43.0588758,-89.4000561,,0
+433662543,La Hacienda,mexican,43.0615131,-89.4004389,South Park Street,0
+438200059,North Of The Bayou,cajun,43.0852684,-89.3095146,Atlas Avenue,0
+442074734,Bob Evans,american,38.7810164,-85.3777069,,0
+460839306,China Buffet,chinese,34.6759724,-86.7555158,,0
+460839308,Logan's Roadhouse,american,34.6760526,-86.7550361,,0
+475918463,Sam and Greg's,pizza,34.7089631,-86.7425655,Hughes Road,1
+480105892,Phil Sandoval's Mexican Restaurante,mexican,34.750209,-86.7573808,Hwy 72 W,0
+482123862,Big Whiskey's American Restaurant & Bar Madison,american,34.7544607,-86.7419424,Hwy 72 W,1
+482123865,Las Trojas Cantina,mexican,34.7542399,-86.7428009,,0
+484571264,Unknown,other,34.7110185,-86.7413648,,0
+485876681,Lawler's Barbeque,barbecue,34.7115163,-86.7425784,Hughes Road,0
+489458979,Umami Ramen & Dumpling Bar,asian,43.0798316,-89.3687008,Williamson Street,0
+500011335,Waffle House,american,33.5595098,-83.4771865,,0
+500011352,Cracker Barrel,american,33.5568363,-83.4764357,,0
+500011360,Waffle House,american,33.551819,-83.4730335,,0
+561304585,Waffle House,american,34.7527556,-86.7404843,Hughes Road,0
+568839475,Dairyland,diner,43.084316,-89.3136006,Cottage Grove Road,0
+572685586,China Inn,chinese,43.084545,-89.3011183,Cottage Grove Road,0
+574844985,Unknown,other,34.7014366,-86.7871885,,0
+581406844,Pizza Hut,pizza,36.4005225,-79.9710822,Highway Street,0
+581406866,Golden Dragon Inc,other,36.3947587,-79.9695155,Highway Street,0
+581416086,Johnson's Family Grill,other,36.3878836,-79.9612868,West Murphy Street,0
+590621961,Primos,other,32.4697026,-90.1397116,,0
+660629659,Cracker Barrel,american,34.6710277,-86.7539007,Cleghorn Boulevard,0
+674514438,Traditions,other,43.8615263,-71.0900473,,0
+676067426,Kosharie,egyptian;american,43.0676453,-89.4106149,Regent Street,0
+677658215,Grampa's Pizzeria,pizza,43.0855476,-89.3614394,Williamson Street,0
+678323192,La Taguara Venezuelan,Venezuelan,43.1147703,-89.3287474,,0
+678325943,Yako Sushi House,japanese;sushi,43.0836073,-89.3176937,Cottage Grove Road,0
+685530234,Grillera Mediterranean Restaurant,other,40.7663582,-74.4197197,,0
+759391114,Niji Asian Cuisine,sushi;japanese,43.126031,-89.3079555,,0
+768837953,J. Alexander's,american,34.6840018,-86.7224256,Town Madison Boulevard,0
+768840191,Outback Steakhouse,american;steak,34.6872387,-86.7167727,Stadium Way,0
+875584139,A8 China,chinese,43.0734287,-89.3962375,University Avenue,1
+875584141,Estacion Inka,peruvian,43.0734359,-89.3965136,University Avenue,0
+875584145,Red Rock Saloon,burger,43.0751282,-89.3917589,West Gorham Street,0
+883102682,Cristy's Madison,other,41.2720282,-72.6076439,West Wharf Road,0
+883110401,Bradley & Wall,sandwich;pizza,41.2827439,-72.5932492,Wall Street,0
+920596406,Stadium Sports Bar & Grill,burger;grill,44.0062979,-97.1144482,North Egan Avenue,0
+920596412,China Moon,chinese,44.0055613,-97.1143742,North Egan Avenue,0
+926030819,Adrian's Place,other,33.598214,-83.4709325,,0
+951289460,Liberty Station,other,43.0417018,-89.3770819,,0
+1115546955,The Office Bar & Grill,pizza,44.0038018,-97.1144508,Egan Avenue South,0
+1124225222,Texas Roadhouse,steak_house,43.0509539,-89.5079099,,0
+1134399548,Cafe Hollander,other,43.0730432,-89.453843,,0
+1134399550,Forage Kitchen,other,43.0730322,-89.4531839,,0
+1134399552,Blended,other,43.0730277,-89.453053,,0
+1134399562,Bartaco,tacos,43.0723784,-89.4529133,North Midvale Boulevard,0
+1134399613,Dumpling Haus,chinese,43.0715837,-89.452269,,0
+1134399614,FreshFin,other,43.0716632,-89.4522544,,0
+1134399615,Sushi Muramoto,sushi,43.0717652,-89.4522473,,0
+1135060562,China Experience,chinese,43.125675,-89.3056821,,0
+1135060567,Lulu's 13 Pub,other,43.1257383,-89.306033,E Towne Mall,0
+1135060568,Buffalo Wild Wings,wings,43.1259566,-89.305916,E Towne Mall,0
+1173832873,Mi Viejo,mexican,38.7777844,-85.3865126,,0
+1193385723,Mad Pepper,american,38.3817997,-78.2558082,,0
+1193385731,Jenny Lynd's Pizza,pizza,38.382416,-78.2553529,,0
+1234770904,Los Tapatios,mexican,44.0038145,-97.1135621,South Egan Avenue,0
+1333324899,Madison Square Nutrition,other,33.5950955,-83.4677946,East Washington Street,0
+1409272065,Martha's Favorites,other,33.5980236,-83.4713862,,0
+1434053542,Georgia Blue,american,32.4704452,-90.1392923,,0
+1434179658,Keifer’s Madison,other,32.466584,-90.1445925,,0
+1434977514,Pink Flamingo Brunch Cafe,breakfast,43.0751373,-89.3961697,State Street,0
+1435506372,Mediterranean Cafe,mediterranean,43.0746968,-89.3963619,State Street,0
+1435681641,Rising Sons Deli,asian,43.0746928,-89.3962043,State Street,0
+1435681642,Poke Plus,asian,43.0746917,-89.3961245,State Street,1
+1435799734,Parthenon Gyros,greek,43.0750154,-89.3906432,State Street,0
+1435809465,Apex Grill,korean,43.0750237,-89.3921646,,0
+1436736201,Sushi Express,sushi,43.0734303,-89.3963066,University Avenue,0
+1436736203,Dagu Rice Noodle,noodle,43.0734323,-89.3960758,University Avenue,1
+1441716339,Comfort Fuel,comfort_food,43.0744732,-89.395544,North Frances Street,0
+1441901383,Paul's Pel'meni,russian,43.0745575,-89.3940959,West Gilman Street,1
+1441901390,Justveggiez,other,43.0751079,-89.3944421,State Street,0
+1441901391,Naf Naf Grill,middle_eastern,43.0747132,-89.3949009,State Street,0
+1455361287,The Globe,indian,43.0751627,-89.3901208,,0
+1461319270,Bonefish Grill,seafood,32.4741215,-90.1442723,,0
+1500926848,Walk-On's Sports Bistreaux,other,34.6850399,-86.7179999,Outfield Drive,0
+1500926849,Lola's Cocina,mexican,34.6881487,-86.7174896,Moon Shot Drive,0
+1507129277,Starting Line Grill,other,38.6440258,-90.1365704,Raceway Blvd,0
+1507147394,Top Fuel Concessions,other,38.6450916,-90.1357412,Raceway Boulevard,0
+1507147396,The Groove Grill,other,38.6490761,-90.1372019,Raceway Boulevard,0
