@@ -3,6 +3,8 @@ import { useState } from "react";
 import Input from "../components/Input.jsx";
 import Map from "../components/Map.jsx";
 
+import bgPattern from "../assets/backgroundpattern.jpg"
+
 export default function Search() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -103,12 +105,30 @@ export default function Search() {
       transition={{ duration: 0.3 }}
       style={{ display: "flex", gap: "20px", minHeight: "100%" }}
     >
-      <form onSubmit={handleSearch} style={{ flex: 1 }}>
+      <form
+        onSubmit={handleSearch}
+        style={{
+          flex: 1,
+          backgroundColor: "#F7F7FF",
+          borderRadius: "20px",
+          padding: "2rem",
+        }}
+      >
         <fieldset
-          className="flex flex-col gap-4 border rounded-lg p-6 w-full max-w"
-          style={{ padding: "1rem" }}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "16px",
+            border: "1px solid #C5050C",
+            borderWidth: "2px",
+            borderRadius: "8px",
+            padding: "1rem",
+            width: "100%",
+          }}
         >
-          <legend>&ensp;&ensp;Preferences:&ensp;&ensp;</legend>
+          <legend style={{ color: "#1F1F1F" }}>
+            &ensp;&ensp;Preferences:&ensp;&ensp;
+          </legend>
           {fields.map(
             ({
               name,
@@ -118,15 +138,32 @@ export default function Search() {
               weight,
               defaultWeight,
             }) => (
-              <div key={name} className="flex items-center gap-3">
+              <div
+                key={name}
+                style={{ display: "flex", alignItems: "center", gap: "12px" }}
+              >
                 <Input
                   name={name}
                   placeholder={placeholder}
                   type={type}
                   step={step}
-                  className="flex-2 border rounded-lg"
+                  style={{
+                    flex: 2,
+                    border: "1px solid #ccc",
+                    borderRadius: "8px",
+                    padding: "4px",
+                  }}
                 />
-                <label className="flex items-center gap-2 text-sm text-gray-500 whitespace-nowrap">
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    fontSize: "14px",
+                    color: "#6b7280",
+                    whiteSpace: "nowrap",
+                  }}
+                >
                   Weight
                   <input
                     name={weight}
@@ -141,25 +178,57 @@ export default function Search() {
                         [weight]: Number(e.target.value),
                       })
                     }
-                    className="w-24 accent-red-500"
+                    style={{ width: "96px", accentColor: "#ef4444" }}
                   />
-                  <span className="w-8 text-right">{weights[weight]}</span>
+                  <span style={{ width: "32px", textAlign: "right" }}>
+                    {weights[weight]}
+                  </span>
                 </label>
               </div>
             ),
           )}
 
-          <label className="flex items-center gap-2 text-sm text-gray-600">
-            <div className="flex items-center gap-2">
-              <label className="flex items-center gap-2 text-sm text-gray-600">
+          <label
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              fontSize: "14px",
+              color: "#4b5563",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  fontSize: "14px",
+                  color: "#4b5563",
+                }}
+              >
                 <input
                   name="takeout"
                   type="checkbox"
-                  className="w-4 h-4 accent-red-500"
+                  style={{
+                    width: "16px",
+                    height: "16px",
+                    color: "white",
+                    accentColor: "#ef4444",
+                  }}
                 />
                 Takeout only
               </label>
-              <label className="flex items-center gap-2 text-sm text-gray-500 whitespace-nowrap">
+              <label
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  fontSize: "14px",
+                  color: "#6b7280",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 Weight
                 <input
                   name="weight_takeout"
@@ -174,9 +243,11 @@ export default function Search() {
                       weight_takeout: Number(e.target.value),
                     })
                   }
-                  className="w-24 accent-red-500"
+                  style={{ width: "96px", accentColor: "#ef4444" }}
                 />
-                <span className="w-8 text-right">{weights.weight_takeout}</span>
+                <span style={{ width: "32px", textAlign: "right" }}>
+                  {weights.weight_takeout}
+                </span>
               </label>
             </div>
           </label>
@@ -184,43 +255,56 @@ export default function Search() {
         <div style={{ height: "30px" }}></div>
         <button
           type="submit"
-          className="bg-blue-500 hover:bg-blue-600 text-white font-medium p-4 rounded-lg transition-colors"
-          style={{ padding: "10px" }}
+          style={{
+            backgroundColor: "#FFBC42",
+            color: "black",
+            fontWeight: 500,
+            padding: "10px",
+            borderRadius: "8px",
+            border: "none",
+            cursor: "pointer",
+          }}
         >
-          Find restaurants
+          Find restaurants!
         </button>
       </form>
 
-      {pressedSearch && <div
-        style={{
-          flex: 2,
-          border: "dotted white",
-          borderRadius: "10px",
-          padding: "1rem",
-          minHeight: '80vh',
-        }}
-      >
-        {pressedSearch && <p>Your recommendations will go here!</p>}
-        {loading && <p>Finding recommendations...</p>}
+      {pressedSearch && (
+        <div
+          style={{
+            flex: 2,
+            border: "dotted white",
+            borderRadius: "10px",
+            padding: "1rem",
+            minHeight: "80vh",
+            backgroundColor: "#F7F7F8",
+          }}
+        >
+          {pressedSearch && <p>Your recommendations will go here!</p>}
+          {loading && <p>Finding recommendations...</p>}
+          {error && (
+            <p style={{ color: "#ef4444", marginTop: "8px" }}>{error}</p>
+          )}
 
-        {error && <p className="text-red-500 mt-4">{error}</p>}
+          {results.map((r) => (
+            <div
+              key={r.name}
+              style={{ border: "1px solid #000", padding: 12, margin: "8px 0" }}
+            >
+              <strong>{r.name}</strong> — {r.cuisine}
+              <br />
+              {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐{" "}
+              {r.rating}
+            </div>
+          ))}
 
-        {results.map((r) => (
-          <div
-            key={r.name}
-            style={{ border: "1px solid #ccc", padding: 12, margin: "8px 0" }}
-          >
-            <strong>{r.name}</strong> — {r.cuisine}
-            <br />
-            {"$".repeat(r.price_level)} · {r.distance_miles} mi · ⭐ {r.rating}
+          <div style={{ height: "10px" }} />
+
+          <div style={{ border: "2px solid #4A4A4A", borderRadius: "4px" }}>
+            <Map restaurants={results} />
           </div>
-        ))}
-
-        <div style={{height: '10px'}}/>
-
-        <Map restaurants={results} />
-      </div>
-}
+        </div>
+      )}
     </motion.div>
   );
 }

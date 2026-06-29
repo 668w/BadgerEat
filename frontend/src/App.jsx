@@ -17,8 +17,22 @@ import "leaflet/dist/leaflet.css";
 
 import Navbar from "./components/Navbar.jsx";
 
+import bgPattern from "./assets/backgroundpattern.jpg";
+
 import "./App.css";
 
+/*
+  Color Palette
+  #4A4A4A
+  #F7F7F8
+  #1F1F1F
+  #9B0000
+
+  BadgerRed: #C5050C
+  BadgerWhite: #FFFFFF
+
+
+*/
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -49,17 +63,22 @@ export default function App() {
             }}
           >
             {/* Navbar */}
-            <Navbar/>
+            <Navbar />
 
             {/* Displays designated pages */}
             <div
               style={{
-                paddingTop: '1rem',
+                paddingTop: "1rem",
                 paddingLeft: "2rem",
                 paddingBottom: "2rem",
                 paddingRight: "2rem",
                 minHeight: "85%",
                 overflow: "hidden",
+                backgroundColor: "#C5050C",
+                backgroundImage: `url(${bgPattern})`,
+                backgroundRepeat: "repeat",
+                backgroundSize: "150px 150px",
+                backgroundBlendMode: "multiply",
               }}
             >
               <AnimatedRoutes />

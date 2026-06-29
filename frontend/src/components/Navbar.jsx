@@ -11,30 +11,69 @@ import Map from "../components/Map.jsx";
 
 import buckylogo from "../assets/buckylogo.png";
 
+import navbarPattern from "../assets/navbarpattern.jpg";
+
 export default function Navbar() {
   return (
     <div
       id="navbar"
       style={{
+        position: "relative",
         display: "flex",
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
         padding: "1.5rem 4rem",
-        border: "none red",
+        backgroundColor: "#F7F7FF",
+        border: "8px #1F1F1F",
         borderBottomStyle: "solid",
+        overflow: "hidden",
       }}
     >
-      <div style={{ display: "flex", gap: "15px" }}>
-        <h1 style={{ margin: 0 }}>
-          Badger<span style={{ color: "red" }}>Eat</span>
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundImage: `url(${navbarPattern})`,
+          backgroundRepeat: "repeat",
+          backgroundSize: "500px 300px",
+          opacity: 0.2,
+          zIndex: 0,
+        }}
+      />
+
+      <div
+        style={{
+          display: "flex",
+          gap: "15px",
+          alignItems: "center",
+          position: "relative",
+          zIndex: 1,
+        }}
+      >
+        <h1 className="select-none" style={{ margin: 0, color: "#000" }}>
+          Badger<span style={{ color: "#C5050C" }}>Eat</span>
         </h1>
-        <img src={buckylogo} className="h-10 w-auto" />
+        <img src={buckylogo} className="h-11 w-auto" />
       </div>
 
-      <div style={{ display: "flex", gap: "20px" }}>
-        <Link to="/">Search</Link>
-        <Link to="/about">About</Link>
+      <div
+        style={{
+          display: "flex",
+          gap: "20px",
+          position: "relative",
+          zIndex: 1,
+        }}
+      >
+        <Link className="nav-link" to="/">
+          Search
+        </Link>
+        <Link className="nav-link" to="/about">
+          About
+        </Link>
       </div>
     </div>
   );

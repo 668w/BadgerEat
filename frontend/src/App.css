@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   width: 100%;
+  color-scheme: light;
 }
 
 body {
@@ -42,4 +43,8 @@ body {
   display: flex;
   flex-direction: row;
   gap: 20px;
+}
+
+.nav-link {
+  color: #4A4A4A;
 }
