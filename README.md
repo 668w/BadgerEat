@@ -16,7 +16,7 @@ BadgerEat is a restaurant recommendation web application. Users can search for r
 
 - Frontend: React + Vite
 - Backend: FastAPI
-- Data: Yelp Dataset
+- Data: OpenStreetMap (accessed via Overpass API)
 - Language: Python, JavaScript
 
 ## Run the Project
