@@ -25,6 +25,7 @@ export default function Search() {
     const form = e.currentTarget;
     setLoading(true);
     setError(null);
+    setResults([]);
     setPress(true);
 
     try {
@@ -34,8 +35,6 @@ export default function Search() {
         body: JSON.stringify({
           cuisine: form.cuisine.value,
           budget: Number(form.budget.value),
-          speed: Number(form.speed.value),
-          rating: Number(form.rating.value),
           max_distance: Number(form.distance.value),
           takeout: form.takeout.checked,
           weights: {
@@ -49,7 +48,11 @@ export default function Search() {
         }),
       });
       const data = await res.json();
-      console.log(data);
+      if (!res.ok) {
+        const detail = typeof data.detail === "string" ? data.detail : "Please check your input values.";
+        setError(detail);
+        return;
+      }
       setResults(data);
     } catch (err) {
       setError("Couldn't reach the server. Please try again later.");
@@ -63,37 +66,38 @@ export default function Search() {
     {
       name: "cuisine",
       placeholder: "Cuisine (e.g. Japanese)",
+      defaultValue: "any",
       weight: "weight_cuisine",
-      defaultWeight: 0.3,
     },
     {
       name: "budget",
       placeholder: "Budget (1-4)",
       type: "number",
+      defaultValue: 2,
+      min: 1,
+      max: 4,
       weight: "weight_budget",
-      defaultWeight: 0.15,
     },
     {
       name: "distance",
       placeholder: "Max distance (miles)",
       type: "number",
+      defaultValue: 2,
+      min: 0.1,
+      step: "any",
       weight: "weight_distance",
-      defaultWeight: 0.2,
     },
     {
       name: "speed",
-      placeholder: "Speed",
-      type: "number",
+      placeholder: "Favor faster service",
+      weightOnly: true,
       weight: "weight_speed",
-      defaultWeight: 0.15,
     },
     {
       name: "rating",
-      placeholder: "Rating (out of 5)",
-      type: "number",
-      step: "0.1",
+      placeholder: "Favor higher ratings",
+      weightOnly: true,
       weight: "weight_rating",
-      defaultWeight: 0.15,
     },
   ];
 
@@ -135,18 +139,28 @@ export default function Search() {
               placeholder,
               type = "text",
               step,
+              min,
+              max,
+              defaultValue,
               weight,
-              defaultWeight,
+              weightOnly,
             }) => (
               <div
                 key={name}
                 style={{ display: "flex", alignItems: "center", gap: "12px" }}
               >
+                {weightOnly ? (
+                  <span style={{ flex: 2, color: "#4b5563" }}>{placeholder}</span>
+                ) : (
                 <Input
                   name={name}
                   placeholder={placeholder}
                   type={type}
                   step={step}
+                  min={min}
+                  max={max}
+                  defaultValue={defaultValue}
+                  required
                   style={{
                     flex: 2,
                     border: "1px solid #ccc",
@@ -154,6 +168,7 @@ export default function Search() {
                     padding: "4px",
                   }}
                 />
+                )}
                 <label
                   style={{
                     display: "flex",
@@ -217,7 +232,7 @@ export default function Search() {
                     accentColor: "#ef4444",
                   }}
                 />
-                Takeout only
+                Prefer takeout
               </label>
               <label
                 style={{
@@ -280,7 +295,8 @@ export default function Search() {
             backgroundColor: "#F7F7F8",
           }}
         >
-          {pressedSearch && <p>Your recommendations will go here!</p>}
+          <p>Philadelphia recommendations (distance from University City).</p>
+          {!loading && !error && results.length === 0 && <p>No restaurants match your distance limit. Try a larger distance.</p>}
           {loading && <p>Finding recommendations...</p>}
           {error && (
             <p style={{ color: "#ef4444", marginTop: "8px" }}>{error}</p>
@@ -288,7 +304,7 @@ export default function Search() {
 
           {results.map((r) => (
             <div
-              key={r.name}
+              key={r.id}
               style={{ border: "1px solid #000", padding: 12, margin: "8px 0" }}
             >
               <strong>{r.name}</strong> — {r.cuisine}

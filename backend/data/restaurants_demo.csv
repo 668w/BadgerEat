@@ -1,0 +1,7 @@
+id,name,cuisine,price_level,rating,review_count,distance_miles,latitude,longitude,takeout,fast_food_score,is_open
+demo-1,Demo Sushi,japanese,2,4.6,120,0.25,39.9550,-75.1900,1,0.6,1
+demo-2,Demo Burger,burger,1,4.2,80,0.45,39.9490,-75.1880,1,1.0,1
+demo-3,Demo Cafe,cafe,2,4.5,95,0.75,39.9600,-75.1840,0,1.0,1
+demo-4,Demo Ramen,japanese,3,4.8,220,1.8,39.9750,-75.1860,1,0.6,1
+demo-5,Demo Far Pizza,pizza,2,4.9,1000,6.0,40.0340,-75.1890,1,1.0,1
+demo-6,Demo Closed Deli,sandwich,1,4.9,1000,0.15,39.9530,-75.1920,1,1.0,0

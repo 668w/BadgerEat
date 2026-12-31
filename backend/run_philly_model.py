@@ -1,286 +1,144 @@
-from pathlib import Path #handles file paths across Mac / Windows / different folders.
-import ast #safely converts text into Python objects
-import importlib 
+"""Build the locally scored Philadelphia dataset from Yelp business JSON or CSV."""
+import argparse
+import ast
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-import recommender_model
+BASE_DIR = Path(__file__).parent
+CAMPUS_LATITUDE = 39.9523
+CAMPUS_LONGITUDE = -75.1937
+FOOD_KEYWORDS = "Restaurants|Food|Coffee|Bubble Tea|Bakeries|Desserts|Ice Cream|Juice Bars"
+REQUIRED_COLUMNS = [
+    "business_id", "name", "address", "city", "latitude", "longitude", "stars",
+    "review_count", "categories", "attributes", "is_open",
+]
 
-
-
-# 1. Load cleaned Yelp CSV （clean_philly_restaurants.csv）
-
-BASE_DIR = Path(__file__).parent 
-#__file__ is the path of the current script
-#parent is the upper-level folder containing the script
-# so this sets BASE_DIR to the folder containing this script.
-
-raw_path = BASE_DIR / "clean_philly_restaurants.csv"
-data_dir = BASE_DIR / "data"#拼接一个 data 文件夹的路径
-data_dir.mkdir(exist_ok=True)#如果 data 文件夹不存在就自动创建，已存在则跳过（不报错）
-
-output_path = data_dir / "restaurants.csv"
-
-df = pd.read_csv(raw_path)
-#df = pd.read_csv('/Users/john/project/clean_philly_restaurants.csv')硬编码路径，只在本地电脑上能跑。
-
-# 2. Apply functions
 
 def parse_attributes(value):
-    """
-    转换Yelp属性从字符串到Python字典。
-    Convert Yelp attributes from string into Python dictionary.
-    If missing or broken, return empty dictionary.
-    """
-    if pd.isna(value):
+    if isinstance(value, dict):
+        return value
+    if not isinstance(value, str):
         return {}
-
     try:
-        return ast.literal_eval(value)
-    except Exception:
+        parsed = ast.literal_eval(value)
+    except (ValueError, SyntaxError, TypeError):
         return {}
+    return parsed if isinstance(parsed, dict) else {}
 
 
 def extract_price_level(attributes):
-    """
-    价格水平
-    Extract Yelp price level:
-    RestaurantsPriceRange2:
-        1 = cheap
-        2 = moderate
-        3 = expensive
-        4 = very expensive
-    """
-    attrs = parse_attributes(attributes)
-    price = attrs.get("RestaurantsPriceRange2")
-
     try:
-        return int(price)
-    except Exception:
-        return np.nan
+        price = int(parse_attributes(attributes).get("RestaurantsPriceRange2"))
+    except (ValueError, TypeError):
+        return 2
+    return price if price in (1, 2, 3, 4) else 2
 
 
 def extract_takeout(attributes):
-    """
-    是否支持外卖（takeout）：
-    Extract whether the restaurant supports takeout.
-    Return:
-        1 = yes
-        0 = no / unknown
-    """
-    attrs = parse_attributes(attributes)
-    takeout = attrs.get("RestaurantsTakeOut")
+    takeout = parse_attributes(attributes).get("RestaurantsTakeOut")
+    return int(str(takeout).lower() == "true")
 
-    if str(takeout).lower() == "true":
-        return 1
-    else:
-        return 0
+
+CUISINE_KEYWORDS = {
+    "japanese": ["japanese", "sushi", "ramen"],
+    "chinese": ["chinese", "dim sum", "szechuan", "cantonese"],
+    "korean": ["korean"], "thai": ["thai"], "vietnamese": ["vietnamese", "pho"],
+    "mexican": ["mexican", "tacos"], "indian": ["indian"],
+    "italian": ["italian", "pasta"], "pizza": ["pizza"],
+    "burger": ["burgers", "burger"], "sandwich": ["sandwiches", "sandwich"],
+    "cafe": ["cafes", "coffee", "coffee & tea"], "bakery": ["bakeries", "bakery"],
+    "dessert": ["desserts", "ice cream", "bubble tea"], "salad": ["salad"],
+    "fast food": ["fast food"], "brazilian": ["brazilian"], "american": ["american"],
+}
 
 
 def extract_cuisine(categories):
-    """
-    提取餐厅类型（cuisine）标签。
-    Convert Yelp categories into one simple cuisine label.
-    This makes the data match your cuisine_score() function.
-    """
-    if pd.isna(categories):
-        return "other"
-
-    text = categories.lower()
-
-    cuisine_keywords = {
-        "japanese": ["japanese", "sushi", "ramen"],
-        "chinese": ["chinese", "dim sum", "szechuan", "cantonese"],
-        "korean": ["korean"],
-        "thai": ["thai"],
-        "vietnamese": ["vietnamese", "pho"],
-        "mexican": ["mexican", "tacos"],
-        "indian": ["indian"],
-        "italian": ["italian", "pasta"],
-        "pizza": ["pizza"],
-        "burger": ["burgers", "burger"],
-        "sandwich": ["sandwiches", "sandwich"],
-        "cafe": ["cafes", "coffee", "coffee & tea"],
-        "bakery": ["bakeries", "bakery"],
-        "dessert": ["desserts", "ice cream", "bubble tea"],
-        "salad": ["salad"],
-        "fast food": ["fast food"],
-        "brazilian": ["brazilian"],
-        "american": ["american"],
-    }
-
-    for cuisine, keywords in cuisine_keywords.items():
-        for keyword in keywords:
-            if keyword in text:
-                return cuisine
-
+    text = categories.lower() if isinstance(categories, str) else ""
+    for cuisine, keywords in CUISINE_KEYWORDS.items():
+        if any(keyword in text for keyword in keywords):
+            return cuisine
     return "other"
 
 
 def fast_food_score(categories):
-    """
-    预测是否是快餐 / 出餐快的餐厅。
-    Estimate whether a place is quick/convenient.
-    1.0 = very quick
-    0.6 = somewhat quick
-    0.3 = slower / unknown
-    """
-    if pd.isna(categories):
-        return 0.3
-
-    text = categories.lower()
-
-    quick_keywords = [
-        "fast food",
-        "sandwich",
-        "burger",
-        "pizza",
-        "coffee",
-        "bubble tea",
-        "bakeries",
-        "desserts",
-        "cafes",
-        "juice bars",
-    ]
-
-    for keyword in quick_keywords:
-        if keyword in text:
-            return 1.0
-
-    casual_keywords = [
-        "mexican",
-        "chinese",
-        "thai",
-        "vietnamese",
-        "korean",
-        "japanese",
-    ]
-
-    for keyword in casual_keywords:
-        if keyword in text:
-            return 0.6
-
+    """Heuristic service-speed proxy based on venue categories, not observed wait time."""
+    text = categories.lower() if isinstance(categories, str) else ""
+    quick = ["fast food", "sandwich", "burger", "pizza", "coffee", "bubble tea",
+             "bakeries", "desserts", "cafes", "juice bars"]
+    casual = ["mexican", "chinese", "thai", "vietnamese", "korean", "japanese"]
+    if any(word in text for word in quick):
+        return 1.0
+    if any(word in text for word in casual):
+        return 0.6
     return 0.3
 
 
 def haversine_miles(lat1, lon1, lat2, lon2):
-    """
-    计算两个纬度/经度点之间的距离（单位：英里）。
-    Calculate distance in miles between two latitude/longitude points.
-    """
-    R = 3958.8
-
-    lat1 = np.radians(lat1)
-    lon1 = np.radians(lon1)
-    lat2 = np.radians(lat2)
-    lon2 = np.radians(lon2)
-
-    dlat = lat2 - lat1
-    dlon = lon2 - lon1
-
-    a = (
-        np.sin(dlat / 2) ** 2
-        + np.cos(lat1) * np.cos(lat2) * np.sin(dlon / 2) ** 2
+    lat1, lon1, lat2, lon2 = map(np.radians, (lat1, lon1, lat2, lon2))
+    a = np.sin((lat2 - lat1) / 2) ** 2 + (
+        np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
     )
-
-    return 2 * R * np.arcsin(np.sqrt(a))
-
+    return 2 * 3958.8 * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
 
 
-# 3. Choose campus center
-
-# Example: UPenn / University City area.
-# it can be changed this later.
-
-campus_lat = 39.9523
-campus_lon = -75.1937
-
-
-
-# 4. Build model-ready dataset
-
-
-model_df = pd.DataFrame()
-
-model_df["id"] = df["business_id"]
-model_df["name"] = df["name"]
-model_df["cuisine"] = df["categories"].apply(extract_cuisine)
-model_df["price_level"] = df["attributes"].apply(extract_price_level)
-model_df["rating"] = df["stars"]
-model_df["review_count"] = df["review_count"]
-model_df["distance_miles"] = haversine_miles(
-    campus_lat,
-    campus_lon,
-    df["latitude"],
-    df["longitude"]
-)
-
-model_df["latitude"] = df["latitude"]
-model_df["longitude"] = df["longitude"]
-
-model_df["takeout"] = df["attributes"].apply(extract_takeout)
-model_df["fast_food_score"] = df["categories"].apply(fast_food_score)
-model_df["is_open"] = df["is_open"]
-
-# Keep useful original info too
-model_df["address"] = df["address"]
-model_df["categories"] = df["categories"]
-
-
-# 5. Clean missing values,drop rows missing critical info, reset index.
+def build_model_data(raw):
+    """Filter open Philadelphia food businesses and create the model schema."""
+    missing = set(REQUIRED_COLUMNS) - set(raw.columns)
+    if missing:
+        raise ValueError(f"Yelp input missing columns: {', '.join(sorted(missing))}")
+    df = raw.loc[
+        raw["city"].fillna("").str.strip().str.lower().eq("philadelphia")
+        & raw["categories"].fillna("").str.contains(FOOD_KEYWORDS, case=False)
+        & pd.to_numeric(raw["is_open"], errors="coerce").eq(1)
+    ].copy()
+    for col in ["latitude", "longitude", "stars", "review_count"]:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df.dropna(subset=["business_id", "name", "latitude", "longitude", "stars", "review_count"])
+    df = df.loc[
+        np.isfinite(df[["latitude", "longitude", "stars", "review_count"]]).all(axis=1)
+        & df["latitude"].between(-90, 90)
+        & df["longitude"].between(-180, 180)
+        & df["stars"].between(0, 5)
+        & df["review_count"].ge(0)
+    ].drop_duplicates(subset="business_id")
+    return pd.DataFrame({
+        "id": df["business_id"],
+        "name": df["name"],
+        "cuisine": df["categories"].apply(extract_cuisine),
+        "price_level": df["attributes"].apply(extract_price_level),
+        "rating": df["stars"],
+        "review_count": df["review_count"],
+        "distance_miles": haversine_miles(CAMPUS_LATITUDE, CAMPUS_LONGITUDE,
+                                            df["latitude"], df["longitude"]),
+        "latitude": df["latitude"],
+        "longitude": df["longitude"],
+        "takeout": df["attributes"].apply(extract_takeout),
+        "fast_food_score": df["categories"].apply(fast_food_score),
+        "is_open": 1,
+        "address": df["address"],
+        "categories": df["categories"],
+    }).reset_index(drop=True)
 
 
-model_df["price_level"] = model_df["price_level"].fillna(2).astype(int)
-model_df["takeout"] = model_df["takeout"].fillna(0).astype(int)
-model_df["fast_food_score"] = model_df["fast_food_score"].fillna(0.3)
-model_df["distance_miles"] = model_df["distance_miles"].fillna(999)
-
-model_df = model_df.dropna(
-    subset=[
-        "id",
-        "name",
-        "cuisine",
-        "rating",
-        "review_count",
-        "distance_miles",
-        "latitude",
-        "longitude",
-        "is_open",
-    ]
-).copy()
-
-model_df = model_df.reset_index(drop=True)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, default=BASE_DIR / "clean_philly_restaurants.csv",
+                        help="Yelp business JSON Lines file or locally cleaned CSV")
+    parser.add_argument("--output", type=Path, default=BASE_DIR / "data" / "restaurants.csv")
+    args = parser.parse_args()
+    if args.input.suffix.lower() in {".json", ".jsonl", ".ndjson"}:
+        raw = pd.read_json(args.input, lines=True)
+    else:
+        raw = pd.read_csv(args.input, encoding="utf-8")
+    model_df = build_model_data(raw)
+    if model_df.empty:
+        parser.error("No valid open Philadelphia food businesses found in the input.")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    model_df.to_csv(args.output, index=False)
+    print(f"Saved {len(model_df):,} model-ready rows from {len(raw):,} input rows to {args.output}")
 
 
-
-# 6. Save as data/restaurants.csv
-
-
-model_df.to_csv(output_path, index=False)
-
-print(f"Saved model-ready data to: {output_path}")
-print(model_df.head())
-
-
-
-# 7. Run recommendation model
-#运行推荐 — 基于用户偏好（日式菜、中等价格、2里以内、支持外卖）推荐 10 家餐厅
-
-
-importlib.reload(recommender_model)
-
-user_preferences = {
-    "cuisine": "Japanese",
-    "budget": 2,
-    "max_distance": 2.0,
-    "takeout": True,
-}
-
-recommendations = recommender_model.recommend_restaurants(
-    user_preferences,
-    top_n=10
-)
-
-print("\nBadgerEat Recommendations:\n")
-print(recommendations.to_string(index=False))
+if __name__ == "__main__":
+    main()

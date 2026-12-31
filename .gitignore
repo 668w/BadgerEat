@@ -1,39 +1,23 @@
-# Yelp raw datasets
+# Raw and derived Yelp datasets (keep them local)
 backend/data/Yelp JSON/*.json
+backend/data/Yelp JSON/*.jsonl
 backend/data/Yelp JSON/*.tar
 backend/data/Yelp JSON/*.csv
 backend/data/Yelp JSON/*.pdf
-
-# Local generated data
 backend/data/philly_restaurants.csv
 backend/data/restaurants.csv
+backend/clean_philly_restaurants.csv
 
-# Python
+# Python / local environment
 __pycache__/
 *.pyc
 .env
-
-# macOS
-.DS_Store
-
-# Python
-__pycache__/
-*.pyc
 .venv/
+.pytest_cache/
 
 # Frontend
 node_modules/
+dist/
 
 # macOS
-.DS_Store
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-
-# Large/raw data
-backend/clean_philly_restaurants.csv
-__pycache__/
-*.pyc
 .DS_Store
